@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6ef">
+  <title>Ostoslista – kaikki tarpeellinen yhdellä silmäyksellä</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #19241e;
+      --muted: #7a857d;
+      --green: #315e46;
+      --green-dark: #244936;
+      --mint: #e8f0e8;
+      --paper: #fffefa;
+      --line: #e9ece5;
+      --shadow: 0 24px 70px rgba(39, 59, 45, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(221, 232, 211, .7), transparent 35%),
+        #f4f6ef;
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .app {
+      width: min(100%, 650px);
+      margin: 0 auto;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 4px 20px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .saved-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: none;
+    }
+
+    .saved-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #77a57b;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      position: relative;
+      padding: 38px 42px 30px;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(255, 255, 255, .12) 0 68px, transparent 69px),
+        linear-gradient(128deg, #315e46, #3f7055);
+      color: white;
+    }
+
+    .header::after {
+      position: absolute;
+      right: 32px;
+      bottom: 18px;
+      color: rgba(255, 255, 255, .16);
+      content: "✳";
+      font-size: 76px;
+      line-height: 1;
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #d3e2d4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 8vw, 48px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: #e1ebe0;
+      font-size: 14px;
+    }
+
+    .content { padding: 28px 42px 35px; }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input-wrap svg {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      width: 18px;
+      height: 18px;
+      color: #8b958d;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    #item-input {
+      width: 100%;
+      height: 54px;
+      padding: 0 15px 0 44px;
+      border: 1px solid #e5e9e1;
+      border-radius: 14px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    #item-input::placeholder { color: #a0a8a1; }
+    #item-input:focus {
+      border-color: #83a38b;
+      box-shadow: 0 0 0 3px rgba(80, 125, 91, .12);
+    }
+
+    .add-button {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 112px;
+      height: 54px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+
+    .add-button:hover { background: var(--green-dark); }
+    .add-button:active { transform: scale(.97); }
+    .add-button svg { width: 17px; height: 17px; }
+
+    .list-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .list-heading h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.01em;
+    }
+
+    .count-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #f3f5f0;
+    }
+
+    .filter-button {
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #737e75;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 650;
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+
+    .filter-button[aria-pressed="true"] {
+      background: white;
+      color: var(--green-dark);
+      box-shadow: 0 1px 4px rgba(37, 55, 42, .09);
+    }
+
+    .items {
+      min-height: 100px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 57px;
+      border-bottom: 1px solid var(--line);
+      animation: appear .22s ease-out;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .check-button {
+      display: grid;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      padding: 0;
+      border: 1.5px solid #cbd4c9;
+      border-radius: 7px;
+      background: white;
+      color: white;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, transform .18s;
+    }
+
+    .check-button:hover { border-color: #71917a; transform: scale(1.06); }
+    .check-button[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    .check-button svg { width: 13px; height: 13px; }
+
+    .item-name {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    .item.is-bought .item-name {
+      color: #a1a8a1;
+      text-decoration: line-through;
+      text-decoration-color: #b6beb6;
+    }
+
+    .delete-button {
+      display: grid;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #9aa39b;
+      cursor: pointer;
+      opacity: .65;
+      transition: background .18s, color .18s, opacity .18s;
+    }
+
+    .item:hover .delete-button, .delete-button:focus-visible { opacity: 1; }
+    .delete-button:hover { background: #f9ece9; color: #b85447; }
+    .delete-button svg { width: 17px; height: 17px; }
+
+    .empty-state {
+      display: grid;
+      min-height: 145px;
+      place-content: center;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .empty-icon {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      margin-bottom: 11px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--mint);
+      color: var(--green);
+    }
+
+    .empty-icon svg { width: 21px; height: 21px; }
+    .empty-title { margin: 0; font-size: 13px; font-weight: 700; }
+    .empty-copy { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .progress-copy { color: var(--muted); font-size: 11px; }
+    .progress-copy strong { color: var(--green); font-weight: 700; }
+
+    .clear-button {
+      padding: 7px 0 7px 8px;
+      border: 0;
+      background: transparent;
+      color: #778178;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .clear-button:hover { color: #a74b41; }
+    .clear-button:disabled { cursor: default; opacity: .4; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(69, 117, 78, .42);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 24px 13px; }
+      .topline { margin-right: 3px; margin-left: 3px; }
+      .header { padding: 30px 25px 27px; }
+      .header::after { right: 20px; bottom: 12px; font-size: 62px; }
+      .content { padding: 23px 22px 27px; }
+      .add-form { gap: 8px; }
+      .add-button { min-width: 54px; padding: 0 15px; }
+      .add-button span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topline">
+      <span>Pieni apu arkeen</span>
+      <span class="saved-indicator"><span class="saved-dot" aria-hidden="true"></span>Tallentuu automaattisesti</span>
+    </div>
+
+    <section class="card" aria-labelledby="app-title">
+      <header class="header">
+        <p class="eyebrow">Kauppareissua varten</p>
+        <h1 id="app-title">Ostoslista</h1>
+        <p class="subtitle">Kaikki tarpeellinen yhdellä silmäyksellä.</p>
+      </header>
+
+      <div class="content">
+        <form class="add-form" id="add-form">
+          <label class="sr-only" for="item-input">Lisää tuote ostoslistalle</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <input id="item-input" name="item" type="text" placeholder="Mitä tarvitset kaupasta?" maxlength="120" autocomplete="off">
+          </div>
+          <button class="add-button" type="submit" aria-label="Lisää tuote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Lisää</span>
+          </button>
+        </form>
+
+        <div class="list-heading">
+          <h2>Ostettavat tuotteet <span class="count-label" id="count-label"></span></h2>
+          <div class="filters" role="group" aria-label="Suodata tuotteita">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Kaikki</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Ostettavat</button>
+            <button class="filter-button" type="button" data-filter="bought" aria-pressed="false">Ostetut</button>
+          </div>
+        </div>
+
+        <ul class="items" id="items" aria-label="Ostoslista"></ul>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          </span>
+          <p class="empty-title" id="empty-title">Lista on vielä tyhjä</p>
+          <p class="empty-copy" id="empty-copy">Lisää ensimmäinen tuote yllä olevaan kenttään.</p>
+        </div>
+
+        <footer class="footer">
+          <span class="progress-copy" id="progress-copy" aria-live="polite"></span>
+          <button class="clear-button" id="clear-bought" type="button">Poista ostetut</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "ostoslista-items-v1";
+      const form = document.querySelector("#add-form");
+      const input = document.querySelector("#item-input");
+      const list = document.querySelector("#items");
+      const emptyState = document.querySelector("#empty-state");
+      const emptyTitle = document.querySelector("#empty-title");
+      const emptyCopy = document.querySelector("#empty-copy");
+      const countLabel = document.querySelector("#count-label");
+      const progressCopy = document.querySelector("#progress-copy");
+      const clearBoughtButton = document.querySelector("#clear-bought");
+      const filterButtons = [...document.querySelectorAll(".filter-button")];
+      let filter = "all";
+      let items = loadItems();
+
+      function loadItems() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          if (!Array.isArray(saved)) return [];
+          return saved.filter(item =>
+            item &&
+            typeof item.id === "string" &&
+            typeof item.name === "string" &&
+            typeof item.bought === "boolean"
+          );
+        } catch {
+          return [];
+        }
+      }
+
+      function saveItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (error) {
+          console.error("Ostoslistan tallentaminen epäonnistui.", error);
+        }
+      }
+
+      function render() {
+        const visibleItems = items.filter(item =>
+          filter === "all" ||
+          (filter === "active" && !item.bought) ||
+          (filter === "bought" && item.bought)
+        );
+        const remaining = items.filter(item => !item.bought).length;
+        const bought = items.length - remaining;
+        list.replaceChildren();
+
+        for (const item of visibleItems) {
+          const row = document.createElement("li");
+          row.className = `item${item.bought ? " is-bought" : ""}`;
+
+          const check = document.createElement("button");
+          check.className = "check-button";
+          check.type = "button";
+          check.setAttribute("aria-label", item.bought ? `Merkitse ${item.name} ostamattomaksi` : `Merkitse ${item.name} ostetuksi`);
+          check.setAttribute("aria-pressed", String(item.bought));
+          if (item.bought) {
+            check.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>';
+          }
+          check.addEventListener("click", () => {
+            item.bought = !item.bought;
+            saveItems();
+            render();
+          });
+
+          const name = document.createElement("span");
+          name.className = "item-name";
+          name.textContent = item.name;
+
+          const remove = document.createElement("button");
+          remove.className = "delete-button";
+          remove.type = "button";
+          remove.setAttribute("aria-label", `Poista ${item.name}`);
+          remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg>';
+          remove.addEventListener("click", () => {
+            items = items.filter(entry => entry.id !== item.id);
+            saveItems();
+            render();
+          });
+
+          row.append(check, name, remove);
+          list.append(row);
+        }
+
+        countLabel.textContent = `(${items.length})`;
+        progressCopy.innerHTML = items.length
+          ? `<strong>${remaining}</strong> ${remaining === 1 ? "tuote" : "tuotetta"} jäljellä${bought ? ` · ${bought} ostettu` : ""}`
+          : "Lisää tuotteet sitä mukaa kun muistat";
+        clearBoughtButton.disabled = bought === 0;
+        emptyState.hidden = visibleItems.length !== 0;
+        list.hidden = visibleItems.length === 0;
+
+        if (filter === "bought" && items.length > 0 && bought === 0) {
+          emptyTitle.textContent = "Ei vielä ostettuja tuotteita";
+          emptyCopy.textContent = "Merkitse tuote ostetuksi, niin se näkyy täällä.";
+        } else if (filter === "active" && items.length > 0 && remaining === 0) {
+          emptyTitle.textContent = "Kaikki ostettu!";
+          emptyCopy.textContent = "Hienosti tehty — ostoslista on valmis.";
+        } else {
+          emptyTitle.textContent = "Lista on vielä tyhjä";
+          emptyCopy.textContent = filter === "all"
+            ? "Lisää ensimmäinen tuote yllä olevaan kenttään."
+            : "Tähän näkymään ei ole tuotteita.";
+        }
+
+        for (const button of filterButtons) {
+          button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+        }
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const name = input.value.trim();
+        if (!name) {
+          input.focus();
+          return;
+        }
+        items.push({ id: crypto.randomUUID(), name, bought: false });
+        input.value = "";
+        filter = "all";
+        saveItems();
+        render();
+        input.focus();
+      });
+
+      filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          filter = button.dataset.filter;
+          render();
+        });
+      });
+
+      clearBoughtButton.addEventListener("click", () => {
+        items = items.filter(item => !item.bought);
+        saveItems();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
