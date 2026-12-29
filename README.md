@@ -1,0 +1,2 @@
+# ostoslista-app
+Oma ostoslistasovellukseni
