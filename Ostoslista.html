@@ -458,14 +458,13 @@ textarea { min-height: 95px; resize: vertical; padding: 11px; margin-bottom: 12p
       <label>Yhteisen listan osoite<input type="text" readonly id="live-url"></label>
       <button type="button" class="quiet" id="copy-url"><svg><use href="#copy-icon"/></svg>Kopioi osoite</button>
     </div>
-    <p class="hint">Lähetä lista viestinä tai tallenna kopio, jonka voi avata toisella laitteella.</p>
     <label class="selection"><input id="only-active" type="checkbox">Vain ostettavat tuotteet</label>
     <textarea id="message" rows="6" readonly aria-label="Jaettava ostoslista"></textarea>
     <div class="actions">
       <button class="primary" id="copy"><svg><use href="#copy-icon"/></svg>Kopioi viesti</button>
       <button class="quiet" id="native" hidden><svg><use href="#share"/></svg>Jaa…</button>
     </div>
-    <div class="files">
+    <div class="files" hidden>
       <h3>Listan siirtäminen</h3>
       <p>Tiedosto sisältää koko listan hintoineen. Tuonti lisää puuttuvat rivit ja säilyttää omat tuotteesi.</p>
       <div class="actions">
@@ -895,13 +894,13 @@ function startApp() {
       localStorage.removeItem("ostoslista-tallennuskoe-v2");
       status("Tallentuu automaattisesti");
     } catch {
-      status("Vain tässä ikkunassa", "Selain estää tallentamisen. Saat listan talteen kohdasta Jaa lista → Tallenna kopio.");
+      status("Vain tässä ikkunassa", "Selain estää tallentamisen. Kopioi lista kohdasta Jaa lista → Kopioi viesti ja liitä se muistiinpanoihin.");
     }
     if (source !== null && source !== undefined) {
       try { rows = Kauppa.normalize(JSON.parse(source)); }
       catch {
         invalidStorage = true;
-        status("Vain tässä ikkunassa", "Aiemman listan lukeminen epäonnistui. Säilytämme sen koskemattomana. Tallenna uusi lista tiedostoon.");
+        status("Vain tässä ikkunassa", "Aiemman listan lukeminen epäonnistui. Säilytämme sen koskemattomana. Kopioi uusi lista kohdasta Jaa lista → Kopioi viesti.");
       }
     }
   }
@@ -921,7 +920,7 @@ function startApp() {
       lastSaved = text;
       status("Tallentuu automaattisesti");
     } catch {
-      status("Vain tässä ikkunassa", "Automaattinen tallennus ei onnistunut. Tallenna kopio ennen ikkunan sulkemista.");
+      status("Vain tässä ikkunassa", "Automaattinen tallennus ei onnistunut. Kopioi lista kohdasta Jaa lista → Kopioi viesti ennen kuin suljet ikkunan.");
     }
     return true;
   }
