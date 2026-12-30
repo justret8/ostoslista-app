@@ -1,0 +1,56 @@
+name: Ostoslistan hintojen päivitys
+'on':
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'Ostoslista.html'
+      - 'Ostoslista.py'
+      - 'hinnat.json'
+      - '.github/workflows/hinnat.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  tarkista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Tarkista hinnat ja valmistele vain julkiset tiedostot
+        run: |
+          if ! python3 Ostoslista.py --paivita; then
+            if [ "$GITHUB_EVENT_NAME" != "push" ]; then
+              echo "::error::Hintoja ei saatu päivitettyä. Aiempi julkaisu säilyy."
+              exit 1
+            fi
+            echo "::warning::Verkkotarkistus epäonnistui. Sovellus julkaistaan paketin päivätyillä hinnoilla."
+          fi
+          mkdir -p _site
+          cp Ostoslista.html _site/index.html
+          cp hinnat.json _site/hinnat.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  julkaise:
+    needs: tarkista
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
