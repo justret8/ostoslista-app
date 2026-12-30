@@ -584,6 +584,75 @@ const Kauppa = (() => {
   const numberText = cents => cents == null ? "" : (cents / 100).toFixed(2).replace(".", ",");
   const maxRows = 2500;
 
+  // Osastot ovat vain järjestämistä varten. Hinnaston muut nimet ja pakkauskoot
+  // tunnistetaan myös silloin, kun käyttäjä on poistanut hinta-arviot käytöstä.
+  const departments = [
+    // Hevi
+    { names: "banaani kurkku tomaatti porkkana sipulipussi omena salaatti paprika peruna sitruuna sipuli muusiperuna " +
+        "päärynä appelsiini mandariini viinirypäleet rypäleet avokado avocado lime kiivi meloni mango kaali parsakaali " +
+        "kukkakaali kesäkurpitsa purjo valkosipuli bataatti punajuuri inkivääri herkkusieni basilika tilli persilja mansikka vadelma",
+      ending: /(?:kaali|tomaatti|kurkku|paprika|sipuli|salaatti|päärynä|appelsiini|mandariini|avokado|kiivi|mansikka|vadelma)[taä]?$/ },
+    // Leipä ja leivonnaiset
+    { names: "leipä paahtoleipä kauraleipä sämpylä patonki pulla karjalanpiirakka croissant ruispalat",
+      ending: /(?:leipä|sämpylä|pulla|patonki)[taä]?$/ },
+    // Liha ja leikkeleet
+    { names: "jauheliha kana nakit makkara pekoni kalkkunaleike liha broileri broilerin kanafilee broilerifilee " +
+        "kanasuikaleet pihvi kinkku leikkele meetvursti salami possu porsas nauta naudan lihapullat",
+      ending: /(?:liha|makkara|pekoni|kinkku|broileri|pihvi|kanafilee|kananfilee|broilerifilee|leikkele)[taä]?$/ },
+    // Kala
+    { names: "kylmäsavulohi kala lohi kirjolohi lohifilee seiti silakka silli katkaravut",
+      ending: /(?:lohi|lohifilee|kala)[aä]?$/ },
+    // Kasviproteiinit
+    { names: "tofu tempe seitan nyhtökaura härkis" },
+    // Maitotuotteet ja munat
+    { names: "maito kauramaito piimä voi margariini raejuusto maitorahka jogurtti ruokakerma kermaviili kananmunat " +
+        "kuohukerma sulatejuusto salaattijuusto mozzarella juusto täysmaito rahka jugurtti kerma viili levite kananmuna " +
+        "muna feta cheddar smetana kaurajuoma",
+      ending: /(?:maito|juusto|rahka|j[ou]gurtti|kerma|piimä|viili)[aä]?$/ },
+    // Kuivatuotteet ja säilykkeet
+    { names: "kaurahiutaleet vehnäjauho sokeri suola pasta spagetti riisi tomaattimurska ketsuppi rypsiöljy tonnikala " +
+        "mysli maapähkinävoi linssit kikherneet oliiviöljy kaneli jauhot hiiva öljy makaronit makaroni murot nuudelit " +
+        "pavut mausteet pippuri hunaja hillo pähkinät kookosmaito tomaattipyree" },
+    // Juomat
+    { names: "kahvi tee kaakao appelsiinimehu mehu vesi kivennäisvesi limsa limonadi virvoitusjuoma energiajuoma olut siideri",
+      ending: /(?:mehu|limsa|kahvi|vesi)[aä]?$/ },
+    // Herkut
+    { names: "suklaa sipsit karkki karkit makeiset keksit keksi popcorn" },
+    // Koti ja hygienia
+    { names: "vessapaperi talouspaperi astianpesuaine hammastahna pyykinpesuaine leivinpaperi suodatinpussit roskapussit " +
+        "alumiinifolio pakastepussit tuorekelmu tiskiharja siivousliinat kertakäyttömukit kertakäyttölautaset saippua " +
+        "shampoo hoitoaine suihkugeeli hammasharja vaipat nenäliinat pesuaine" },
+    // Pakasteet
+    { names: "pakastepizza herne-maissi-paprika mustikka kinuskijäätelö jäätelö pakaste pakasteet pakastevihannekset ranskalaiset pakastemarjat",
+      ending: /^pakaste|jäätelöä?$/ }
+  ];
+  const byName = new Map();
+  departments.forEach(({names}, i) => {
+    for (const word of names.split(" ")) byName.set(word, i);
+  });
+
+  function department(name) {
+    const key = Hinnat.lookup(name)?.name ?? name.toLocaleLowerCase("fi").normalize("NFC");
+    if (byName.has(key)) return byName.get(key);
+    // Vapaasta tekstistä tunnistetaan myös yhdyssanoja ja tuotteita, joilla on lisämääreitä.
+    const words = key.match(/[a-zåäö]+/g) || [];
+    for (const word of words.reverse()) {
+      const base = Hinnat.lookup(word)?.name ?? word;
+      if (byName.has(base)) return byName.get(base);
+      const i = departments.findIndex(d => d.ending?.test(word));
+      if (i !== -1) return i;
+    }
+    return departments.length;
+  }
+
+  function inShoppingOrder(rows) {
+    // Säilytä lisäysjärjestys osaston sisällä ja vie tuntemattomat loppuun.
+    // Tallennettu lista ja sen tunnisteet pysyvät ennallaan.
+    const groups = Array.from({length: departments.length + 1}, () => []);
+    for (const row of rows) groups[department(row.name)].push(row);
+    return groups.flat();
+  }
+
   function parsePrice(text) {
     const raw = String(text).trim();
     if (raw === "") return null;
@@ -647,7 +716,7 @@ const Kauppa = (() => {
     if (!rows.length) return "";
     const s = summary(rows);
     const lines = ["Ostoslista", ""];
-    for (const r of rows) {
+    for (const r of inShoppingOrder(rows)) {
       const size = r.auto?.p.unit;
       const showSize = size && size !== "1 kpl" &&
         !r.name.toLowerCase().replace(/\s/g,"").includes(size.toLowerCase().replace(/\s/g,""));
@@ -681,7 +750,7 @@ const Kauppa = (() => {
     return normalize(old.concat(incoming.filter(r => !ids.has(r.id))));
   }
   return {euro, numberText, parsePrice, parseQuantity, newId, normalize, summary, priceLine,
-    missingText, shareText, serialize, fromFile, merge, maxRows};
+    missingText, shareText, serialize, fromFile, merge, maxRows, inShoppingOrder};
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = {...Kauppa, Hinnat};
@@ -1056,11 +1125,15 @@ function startApp() {
     return el;
   }
 
+  function visibleRows() {
+    return Kauppa.inShoppingOrder(rows.filter(r => filter === "all" || (filter === "bought") === r.bought));
+  }
+
   function render() {
     const view=estimatedRows();
     const s = Kauppa.summary(view);
     const n = rows.length, left = n - s.bought;
-    const visible = rows.filter(r => filter === "all" || (filter === "bought") === r.bought);
+    const visible = visibleRows();
     list.replaceChildren(...visible.map(drawItem));
     $("count").textContent = "(" + visible.length + ")";
     $("empty").hidden = visible.length > 0;
@@ -1158,7 +1231,7 @@ function startApp() {
     if (!rows.some(r => r.id === editing)) { editor.close(); return; }
     if (await update(rows.map(r => r.id === editing ? {...r,...data} : r))) {
       editor.close();
-      const i = rows.filter(r => filter === "all" || (filter === "bought") === r.bought).findIndex(r => r.id === editing);
+      const i = visibleRows().findIndex(r => r.id === editing);
       list.children[i]?.querySelector(".edit").focus({preventScroll:true});
     }
   };
