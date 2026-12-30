@@ -82,3 +82,37 @@ test("Yhteismäärä ei ylitä rivin rajaa", () => {
   assert.ok(addProduct(rows, {name:"Maito", qty:1, cents:null}).error);
   assert.equal(rows[0].qty, 9999);
 });
+
+test("Leikkelehaku näyttää koko valikoiman ilman sattumanvaraista hintaa", () => {
+  const names = ["broilerileike", "kalkkunaleike", "keittokinkku", "lauantaimakkara",
+    "maksamakkara", "meetvursti", "naudanpaistileike", "palvikinkku", "salami",
+    "saunapalvi", "ylikypsä kinkku"];
+  for (const q of ["leikkele", "Leikkeleet", "leikkeleitä", "leike", "leikkeet"]) {
+    const results = namesOf(Hinnat.search(q));
+    for (const name of names) assert.ok(results.includes(name), q + " / " + name);
+    assert.equal(Hinnat.lookup(q), undefined);
+  }
+  assert.equal(Hinnat.lookup("Metukka").name, "meetvursti");
+  assert.equal(Hinnat.lookup("kanaleike").name, "broilerileike");
+  assert.equal(Hinnat.lookup("kana").name, "kana");
+  assert.equal(Hinnat.lookup("makkara").name, "makkara");
+  const rows = rowsFor(["Pekoni", "Maito", ...names, "Jauheliha"]);
+  assert.deepEqual(namesOf(inShoppingOrder(rows)), ["Pekoni", ...names, "Jauheliha", "Maito"]);
+});
+
+test("Leikkeleiden hinnat, hakusanat ja pakkauskoot vastaavat julkaistavaa hinnastoa", () => {
+  const catalog = JSON.parse(readFileSync(join(__dirname, "..", "hinnat.json"), "utf8"));
+  const cuts = catalog.filter(p => p.category === "leikkeleet");
+  assert.deepEqual(Hinnat.products.filter(p => p.category === "leikkeleet"), cuts);
+  for (const p of cuts) {
+    for (const key of [p.id, p.name, p.title, ...p.aliases, p.name + " " + p.unit]) {
+      assert.equal(Hinnat.lookup(key)?.id, p.id, key);
+    }
+    assert.ok(Hinnat.quote(p).cents > 0);
+    for (const o of p.offers) {
+      assert.equal(o.ean, p.id);
+      assert.ok(o.url.endsWith(p.id));
+      assert.equal(Hinnat.quote(p, o.shop).cents, o.cents);
+    }
+  }
+});

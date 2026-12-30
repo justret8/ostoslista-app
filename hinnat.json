@@ -1706,7 +1706,13 @@
     "aliases": [
       "kalkkunaa",
       "kalkkuna",
-      "palvikalkkuna"
+      "palvikalkkuna",
+      "kalkkunaleikettä",
+      "kalkkunaleikkeet",
+      "kalkkunaleikkele",
+      "kalkkunaleikkelettä",
+      "palvikalkkunaa",
+      "kalkkunasiivut"
     ],
     "offers": [
       {
@@ -1724,6 +1730,315 @@
         "url": "https://www.k-ruoka.fi/kauppa/tuote/hk-ohuen-ohut-palvikalkkuna-200g-6409100061098",
         "cents": 279,
         "date": "2026-12-29"
+      }
+    ],
+    "category": "leikkeleet"
+  },
+  {
+    "id": "6409620017551",
+    "name": "keittokinkku",
+    "title": "Snellman Ohuen ohut keittokinkku",
+    "unit": "200 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "keittokinkkua",
+      "keittokinkkusiivut",
+      "keitetty kinkku",
+      "snellman keittokinkku"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409620017551",
+        "url": "https://www.s-kaupat.fi/tuote/snellman-ohuen-ohut-keittokinkku-200g/6409620017551",
+        "cents": 325,
+        "date": "2026-12-27"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409620017551",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/snellman-keittokinkku-200g-ohuen-ohut-6409620017551",
+        "cents": 335,
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "6407880082388",
+    "name": "palvikinkku",
+    "title": "Atria Ohuen Ohut palvikinkku",
+    "unit": "200 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "palvikinkkua",
+      "kinkku",
+      "kinkkua",
+      "kinkkuleike",
+      "kinkkuleikettä",
+      "kinkkusiivut",
+      "kinkkuviipaleet",
+      "atria palvikinkku"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6407880082388",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/atria-ohuen-ohut-palvikinkku-200g-6407880082388",
+        "cents": 309,
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "6409620006128",
+    "name": "ylikypsä kinkku",
+    "title": "Snellman Ohuen ohut ylikypsä palvikinkku",
+    "unit": "270 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "ylikypsää kinkkua",
+      "ylikypsä palvikinkku",
+      "ylikypsää palvikinkkua",
+      "snellman ylikypsä palvikinkku"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409620006128",
+        "url": "https://www.s-kaupat.fi/tuote/snellman-ohuen-ohut-ylikypsa-palvikinkku-270g/6409620006128",
+        "cents": 329,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409620006128",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/snellman-ylikpalvikinkku-270g-ohuen-ohut-6409620006128",
+        "cents": 339,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6405834004011",
+    "name": "saunapalvi",
+    "title": "Savuhovi Aito saunapalvikinkku",
+    "unit": "180 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "saunapalvia",
+      "saunapalvikinkku",
+      "saunapalvikinkkua",
+      "savuhovi saunapalvi",
+      "savuhovi saunapalvikinkku"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6405834004011",
+        "url": "https://www.s-kaupat.fi/tuote/savuhovi-pitkaan-kypsynyt-aito-saunapalvikinkku-180g/6405834004011",
+        "cents": 299,
+        "date": "2026-12-28"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6405834004011",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/savuhovi-aito-saunapalvikinkku-180g-pitk-6405834004011",
+        "cents": 299,
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "6409100000691",
+    "name": "broilerileike",
+    "title": "HK Ohuen ohut kanafilee",
+    "unit": "200 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "broilerileikettä",
+      "broilerileikkeet",
+      "broilerileikkele",
+      "broilerinfileeleike",
+      "kanaleike",
+      "kanaleikettä",
+      "kanaleikkeet",
+      "kanaleikkele",
+      "kananfileeleike",
+      "kanafileeleike",
+      "hk kanafilee"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409100000691",
+        "url": "https://www.s-kaupat.fi/tuote/hk-ohuen-ohut-kanafilee-200-g/6409100000691",
+        "cents": 255,
+        "date": "2026-12-27"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409100000691",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/hk-ohuen-ohut-kanafilee-200g-6409100000691",
+        "cents": 279,
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "6409620003486",
+    "name": "meetvursti",
+    "title": "Snellman Kotimainen meetvursti",
+    "unit": "220 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "meetvurstia",
+      "metvursti",
+      "metvurstia",
+      "metukka",
+      "metukkaa",
+      "meetwursti",
+      "metwursti",
+      "meetvurstisiivut",
+      "snellman meetvursti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409620003486",
+        "url": "https://www.s-kaupat.fi/tuote/snellman-kotimainen-meetvursti-220-g/6409620003486",
+        "cents": 299,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409620003486",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/snellman-kotimainen-meetvursti-220g-6409620003486",
+        "cents": 305,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6409620015052",
+    "name": "salami",
+    "title": "Snellman Milano salami",
+    "unit": "100 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "salamia",
+      "salamisiivut",
+      "salamiviipaleet",
+      "milano salami",
+      "snellman salami"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409620015052",
+        "url": "https://www.s-kaupat.fi/tuote/snellman-milano-salami-100g/6409620015052",
+        "cents": 259,
+        "date": "2026-12-27"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409620015052",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/snellman-salami-100g-milano-6409620015052",
+        "cents": 259,
+        "date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "6407870070333",
+    "name": "lauantaimakkara",
+    "title": "Atria Lauantaimakkara",
+    "unit": "225 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "lauantaimakkaraa",
+      "lauantaimakkaraviipaleet",
+      "lauantaimakkarasiivut",
+      "atria lauantai"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6407870070333",
+        "url": "https://www.s-kaupat.fi/tuote/atria-lauantaimakkara-225g/6407870070333",
+        "cents": 149,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6407870070333",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/atria-lauantaimakkara-225g-6407870070333",
+        "cents": 155,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6409620007224",
+    "name": "naudanpaistileike",
+    "title": "Snellman Ohuen ohut naudanpaisti",
+    "unit": "150 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "naudanpaistileikettä",
+      "naudanpaistileikkele",
+      "naudanpaistiviipaleet",
+      "naudanpaistisiivut",
+      "paistileike",
+      "snellman naudanpaisti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409620007224",
+        "url": "https://www.s-kaupat.fi/tuote/snellman-ohuen-ohut-naudanpaisti-150g/6409620007224",
+        "cents": 479,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6409100050719",
+    "name": "maksamakkara",
+    "title": "HK Herkkumaksamakkara viipale",
+    "unit": "200 g",
+    "category": "leikkeleet",
+    "aliases": [
+      "maksamakkaraa",
+      "maksamakkaraviipaleet",
+      "maksamakkarasiivut",
+      "maksamakkaraleike",
+      "herkkumaksamakkara",
+      "hk maksamakkara"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409100050719",
+        "url": "https://www.s-kaupat.fi/tuote/hk-herkkumaksamakkara-viipale-200g/6409100050719",
+        "cents": 219,
+        "date": "2026-12-30"
       }
     ]
   },
