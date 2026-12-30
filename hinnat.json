@@ -1,0 +1,2026 @@
+[
+  {
+    "id": "6408430000128",
+    "name": "maito",
+    "title": "Valio kevytmaito",
+    "unit": "1 l",
+    "aliases": [
+      "maitoa",
+      "kevytmaito",
+      "kevytmaitoa",
+      "valio kevytmaito",
+      "valio maito",
+      "maitopurkki",
+      "kevyttä maitoa",
+      "kevyt maito"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430000128",
+        "url": "https://www.s-kaupat.fi/tuote/valio-vapaan-lehman-kevytmaito-1-l/6408430000128",
+        "cents": 135,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430000128",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-vapaan-lehman-kevytmaito-1l-6408430000128",
+        "cents": 139,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6408430000104",
+    "name": "rasvaton maito",
+    "title": "Valio rasvaton maito",
+    "unit": "1 l",
+    "aliases": [
+      "rasvatonta maitoa",
+      "rasvatonmaito"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430000104",
+        "url": "https://www.s-kaupat.fi/tuote/valio-vapaan-lehman-rasvaton-maito-1-l/6408430000104",
+        "cents": 125,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430000104",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-vapaan-lehman-rasvaton-maito-1l-6408430000104",
+        "cents": 129,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430000258",
+    "name": "laktoositon maito",
+    "title": "Valio Eila kevytmaitojuoma",
+    "unit": "1 l",
+    "aliases": [
+      "laktoositon kevytmaito",
+      "laktoositonta maitoa",
+      "eila"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430000258",
+        "url": "https://www.s-kaupat.fi/tuote/valio-eilar-kevytmaitojuoma-1-l-laktoositon/6408430000258",
+        "cents": 199,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430000258",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-eila-kevytmaitojuoma-1l-lakton-6408430000258",
+        "cents": 209,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "7394376616037",
+    "name": "kauramaito",
+    "title": "Oatly iKaffe",
+    "unit": "1 l",
+    "aliases": [
+      "kaurajuoma",
+      "kauramaitoa",
+      "kaurajuomaa",
+      "ikaffe",
+      "oatly ikaffe"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7394376616037",
+        "url": "https://www.s-kaupat.fi/tuote/oatly-ikaffe-kaurajuoma-1l/7394376616037",
+        "cents": 194,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "7394376616037",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/oatly-ikaffe-kaurajuoma-kahvijuomiin-1l-7394376616037",
+        "cents": 195,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430001934",
+    "name": "piimä",
+    "title": "Valio Gefilus rasvaton piimä",
+    "unit": "1 l",
+    "aliases": [
+      "piimää",
+      "gefilus piimä"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430001934",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-gefilus-rasvaton-piima-1l-6408430001934",
+        "cents": 209,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430030002",
+    "name": "voi",
+    "title": "Valio normaalisuolainen voi",
+    "unit": "500 g",
+    "aliases": [
+      "voita",
+      "valio voi"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430030002",
+        "url": "https://www.s-kaupat.fi/tuote/valio-voi-normaalisuolainen-500-g/6408430030002",
+        "cents": 385,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430030002",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-palavoi-500g-normaalisuolainen-6408430030002",
+        "cents": 429,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6438207011613",
+    "name": "margariini",
+    "title": "Keiju 70 %",
+    "unit": "400 g",
+    "aliases": [
+      "margariinia",
+      "keiju",
+      "levite"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6438207011613",
+        "url": "https://www.s-kaupat.fi/tuote/keiju-laktoositon-kasvirasvalevite-70-400-g/6438207011613",
+        "cents": 199,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6438207011613",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/keiju-kasvirasvalevite-400g-lton-70-6438207011613",
+        "cents": 199,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430043019",
+    "name": "raejuusto",
+    "title": "Valio raejuusto",
+    "unit": "200 g",
+    "aliases": [
+      "raejuustoa"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430043019",
+        "url": "https://www.s-kaupat.fi/tuote/valio-raejuusto-200-g/6408430043019",
+        "cents": 149,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430043019",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-raejuusto-200g-6408430043019",
+        "cents": 149,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430042081",
+    "name": "maitorahka",
+    "title": "Valio pehmeä maitorahka",
+    "unit": "250 g",
+    "aliases": [
+      "rahka",
+      "rahkaa",
+      "maitorahkaa",
+      "valio rahka"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430042081",
+        "url": "https://www.s-kaupat.fi/tuote/valio-pehmea-maitorahka-maustamaton-250-g/6408430042081",
+        "cents": 95,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430042081",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-pehmea-maitorahka-250-g-6408430042081",
+        "cents": 95,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6408430021024",
+    "name": "jogurtti",
+    "title": "Valio mansikkajogurtti",
+    "unit": "1 kg",
+    "aliases": [
+      "jugurtti",
+      "jugurttia",
+      "jogurttia",
+      "mansikkajogurtti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430021024",
+        "url": "https://www.s-kaupat.fi/tuote/valiojogurttir-mansikka-laktoositon-1-kg/6408430021024",
+        "cents": 195,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430021024",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valiojogurtti-1kg-mansikka-laktoositon-6408430021024",
+        "cents": 199,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430014729",
+    "name": "ruokakerma",
+    "title": "Valio ruokakerma 15 %",
+    "unit": "2 dl",
+    "aliases": [
+      "ruokakermaa"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430014729",
+        "url": "https://www.s-kaupat.fi/tuote/valio-keittion-ruokakerma-15-uht-laktoositon-2-dl/6408430014729",
+        "cents": 99,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430014729",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-keittion-eila-ruokakerma-2dl-uht-6408430014729",
+        "cents": 139,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430004010",
+    "name": "kermaviili",
+    "title": "Valio kermaviili",
+    "unit": "200 g",
+    "aliases": [
+      "kermaviiliä"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430004010",
+        "url": "https://www.s-kaupat.fi/tuote/valio-keittion-kermaviili-200-g/6408430004010",
+        "cents": 85,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430004010",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-keittion-kermaviili-200g-6408430004010",
+        "cents": 85,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6431003105302",
+    "name": "kananmunat",
+    "title": "Kultamuna S/M",
+    "unit": "10 kpl",
+    "aliases": [
+      "munat",
+      "kananmunia",
+      "munia",
+      "kananmuna",
+      "munia 10 kpl",
+      "kananmunat 10",
+      "munat 10",
+      "munia 10"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6431003105302",
+        "url": "https://www.s-kaupat.fi/tuote/kultamuna-vapaa-kananmuna-sm10-530g/6431003105302",
+        "cents": 255,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6437002001454",
+    "name": "leipä",
+    "title": "Vaasan Ruispalat",
+    "unit": "660 g",
+    "aliases": [
+      "leipää",
+      "ruisleipä",
+      "ruisleipää",
+      "ruispalat",
+      "vaasan ruispalat",
+      "ruispala"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6437002001454",
+        "url": "https://www.s-kaupat.fi/tuote/vaasan-ruispalat-660g-12-kpl-taysjyvaruispalaleipa/6437002001454",
+        "cents": 225,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6437002001454",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/vaasan-ruispalat-12kpl660g-6437002001454",
+        "cents": 233,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6411402159908",
+    "name": "paahtoleipä",
+    "title": "Fazer Paahto Täysjyvä",
+    "unit": "535 g",
+    "aliases": [
+      "paahtoleipää",
+      "täysjyväpaahto",
+      "paahto"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6411402159908",
+        "url": "https://www.s-kaupat.fi/tuote/fazer-paahto-taysjyva-535g-paahtoleipa/6411402159908",
+        "cents": 219,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6411402159908",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/fazer-paahto-535g-taysjyva-6411402159908",
+        "cents": 219,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6413467641404",
+    "name": "kauraleipä",
+    "title": "Fazer Puikula 100Kaura",
+    "unit": "240 g",
+    "aliases": [
+      "puikula",
+      "kaurapuikula"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6413467641404",
+        "url": "https://www.s-kaupat.fi/tuote/fazer-puikula-100kaura-4kpl-240g-kauraleipa/6413467641404",
+        "cents": 159,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6413467641404",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/fazer-puikula-100kaura-4kpl240g-6413467641404",
+        "cents": 175,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6411300000494",
+    "name": "kahvi",
+    "title": "Juhla Mokka suodatinjauhatus",
+    "unit": "500 g",
+    "aliases": [
+      "kahvia",
+      "juhla mokka",
+      "suodatinkahvi",
+      "paulig juhla mokka",
+      "kahvipaketti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6411300000494",
+        "url": "https://www.s-kaupat.fi/tuote/paulig-juhla-mokka-kahvi-suodatinjauhatus-500g/6411300000494",
+        "cents": 819,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6416597113919",
+    "name": "kaurahiutaleet",
+    "title": "Elovena kaurahiutaleet",
+    "unit": "1 kg",
+    "aliases": [
+      "kaurahiutaleita",
+      "puurohiutaleet",
+      "kaurahiutale",
+      "elovena"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6416597113919",
+        "url": "https://www.s-kaupat.fi/tuote/elovena-1kg-taysjyva-kaurahiutale/6416597113919",
+        "cents": 225,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6416597113919",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/elovena-kaurahiutale-1kg-6416597113919",
+        "cents": 225,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6416597011291",
+    "name": "vehnäjauho",
+    "title": "Sunnuntai erikoisvehnäjauho",
+    "unit": "2 kg",
+    "aliases": [
+      "vehna jauho",
+      "vehnäjauhot",
+      "jauhot",
+      "jauhoja",
+      "vehnäjauhoja",
+      "jauho",
+      "erikoisvehnäjauho"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6416597011291",
+        "url": "https://www.s-kaupat.fi/tuote/sunnuntai-2kg-erikois-vehnajauho/6416597011291",
+        "cents": 259,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6416597011291",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/sunnuntai-erikoisvehnajauho-2kg-6416597011291",
+        "cents": 285,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "5701259100187",
+    "name": "sokeri",
+    "title": "Dansukker taloussokeri",
+    "unit": "1 kg",
+    "aliases": [
+      "sokeria",
+      "taloussokeri"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "5701259100187",
+        "url": "https://www.s-kaupat.fi/tuote/dansukker-suomalainen-taloussokeri-1kg/5701259100187",
+        "cents": 119,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "5701259100187",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/dansukker-suomalainen-taloussokeri-1kg-5701259100187",
+        "cents": 119,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "5701027004129",
+    "name": "suola",
+    "title": "Jozo hieno jodioitu suola",
+    "unit": "1 kg",
+    "aliases": [
+      "suolaa",
+      "ruokasuola"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "5701027004129",
+        "url": "https://www.s-kaupat.fi/tuote/jozo-1kg-hieno-suola-jodioitu/5701027004129",
+        "cents": 149,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "5701027004129",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/jozo-hieno-suola-1kg-jodioitu-5701027004129",
+        "cents": 149,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6417700050725",
+    "name": "pasta",
+    "title": "Myllyn Paras makaroni",
+    "unit": "400 g",
+    "aliases": [
+      "pastaa",
+      "makaroni",
+      "makaronia",
+      "makarooni",
+      "makaronit",
+      "makaronipussi"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6417700050725",
+        "url": "https://www.s-kaupat.fi/tuote/myllyn-paras-makaroni-400g/6417700050725",
+        "cents": 55,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6417700050725",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/myllyn-paras-makaroni-400g-6417700050725",
+        "cents": 49,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6417700052767",
+    "name": "spagetti",
+    "title": "Myllyn Paras täysjyväspagetti",
+    "unit": "500 g",
+    "aliases": [
+      "spagettia",
+      "spaghetti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6417700052767",
+        "url": "https://www.s-kaupat.fi/tuote/myllyn-paras-sportti-taysjyvaspagetti-500-g/6417700052767",
+        "cents": 165,
+        "date": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "5410673005861",
+    "name": "riisi",
+    "title": "Ben's Original pitkäjyväinen riisi",
+    "unit": "1 kg",
+    "aliases": [
+      "riisiä",
+      "pitkäjyväinen riisi"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "5410673005861",
+        "url": "https://www.s-kaupat.fi/tuote/bens-original-pitkajyvainen-riisi-1kg/5410673005861",
+        "cents": 365,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "5410673005861",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/bens-original-pitkajyvainen-riisi-1kg-5410673005861",
+        "cents": 365,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "0000080042556",
+    "name": "tomaattimurska",
+    "title": "Mutti Polpa",
+    "unit": "400 g",
+    "aliases": [
+      "tomaattimurskaa",
+      "mutti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "0000080042556",
+        "url": "https://www.s-kaupat.fi/tuote/mutti-polpa-hieno-tomaattimurska-400g/0000080042556",
+        "cents": 104,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "0000080042556",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/mutti-tomaattimurska-400g-0000080042556",
+        "cents": 104,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "0000087157239",
+    "name": "ketsuppi",
+    "title": "Heinz tomaattiketsuppi",
+    "unit": "570 g",
+    "aliases": [
+      "ketsuppia",
+      "ketchup",
+      "heinz"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "0000087157239",
+        "url": "https://www.s-kaupat.fi/tuote/heinz-tomaattiketsuppi-570g/0000087157239",
+        "cents": 309,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "0000087157239",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/heinz-ketchup-570g-0000087157239",
+        "cents": 315,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6438207011460",
+    "name": "rypsiöljy",
+    "title": "Keiju rypsiöljy",
+    "unit": "1 l",
+    "aliases": [
+      "öljy",
+      "rypsiöljyä",
+      "ruokaöljy"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6438207011460",
+        "url": "https://www.s-kaupat.fi/tuote/keiju-rypsioljy-1-l/6438207011460",
+        "cents": 539,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6438207011460",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/keiju-rypsioljy-1l-6438207011460",
+        "cents": 599,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "7311171007013",
+    "name": "tonnikala",
+    "title": "Abba tonnikalaa vedessä",
+    "unit": "200/150 g",
+    "aliases": [
+      "tonnikalaa",
+      "tonnikala vedessä"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7311171007013",
+        "url": "https://www.s-kaupat.fi/tuote/abba-msc-tonnikalaa-vedessa-200150g/7311171007013",
+        "cents": 295,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "7311171007013",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/abba-tonnikala-200150g-vedessa-msc-7311171007013",
+        "cents": 298,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6407840041172",
+    "name": "jauheliha",
+    "title": "Atria naudan jauheliha 10 %",
+    "unit": "400 g",
+    "aliases": [
+      "jauhelihaa",
+      "naudan jauheliha",
+      "naudan jauheliha 10%",
+      "jauheliha 10%"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6407840041172",
+        "url": "https://www.s-kaupat.fi/tuote/atria-parempi-nauta-jauheliha-10-400g/6407840041172",
+        "cents": 599,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6407840041172",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/atria-parempi-nauta-jauheliha-10-400g-6407840041172",
+        "cents": 739,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6409100025335",
+    "name": "kana",
+    "title": "Kariniemen fileesuikale",
+    "unit": "250 g",
+    "aliases": [
+      "kanaa",
+      "kanasuikaleet",
+      "broileri",
+      "broilerin fileesuikale",
+      "kanan fileesuikale"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409100025335",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/kariniemen-kananp-fil-suikaleet-250g-nat-6409100025335",
+        "cents": 399,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6409100051051",
+    "name": "nakit",
+    "title": "HK Aitonakki",
+    "unit": "360 g",
+    "aliases": [
+      "nakkeja",
+      "nakki",
+      "aitonakki"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409100051051",
+        "url": "https://www.s-kaupat.fi/tuote/hk-aitonakki-perinteinen-360-g/6409100051051",
+        "cents": 445,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409100051051",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/hk-aito-nakki-360g-perinteinen-6409100051051",
+        "cents": 445,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6409100050306",
+    "name": "makkara",
+    "title": "HK Sininen Lenkki",
+    "unit": "580 g",
+    "aliases": [
+      "makkaraa",
+      "lenkkimakkara",
+      "hk sininen"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409100050306",
+        "url": "https://www.s-kaupat.fi/tuote/hk-sininen-lenkkir-580-g/6409100050306",
+        "cents": 299,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409100050306",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/hk-sininen-lenkki-580g-6409100050306",
+        "cents": 299,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6409100046286",
+    "name": "pekoni",
+    "title": "HK Amerikan pekoni",
+    "unit": "170 g",
+    "aliases": [
+      "pekonia",
+      "amerikan pekoni"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409100046286",
+        "url": "https://www.s-kaupat.fi/tuote/hk-amerikan-pekonir-170-g/6409100046286",
+        "cents": 255,
+        "date": "2026-12-28"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409100046286",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/hk-amerikan-pekoni-170g-6409100046286",
+        "cents": 255,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "4001724039112",
+    "name": "pakastepizza",
+    "title": "Ristorante Mozzarella",
+    "unit": "355 g",
+    "aliases": [
+      "pizza",
+      "pitsa",
+      "pakastepitsa"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "4001724039112",
+        "url": "https://www.s-kaupat.fi/tuote/dr-oetker-ristorante-mozzarella-pakastepizza-355-g/4001724039112",
+        "cents": 367,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "4001724039112",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/ristorante-pizza-355g-mozzarella-4001724039112",
+        "cents": 399,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6430104920302",
+    "name": "herne-maissi-paprika",
+    "title": "Apetit herne-maissi-paprika",
+    "unit": "200 g",
+    "aliases": [
+      "hernemaissipaprika",
+      "pakastevihannekset"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6430104920302",
+        "url": "https://www.s-kaupat.fi/tuote/apetit-herne-maissi-paprika-pakaste-200g/6430104920302",
+        "cents": 99,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6430104920302",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/apetit-herne-maissi-paprika-200g-6430104920302",
+        "cents": 99,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6411810000977",
+    "name": "mustikka",
+    "title": "Pakkasmarja mustikka",
+    "unit": "200 g",
+    "aliases": [
+      "mustikoita",
+      "mustikat",
+      "pakastemustikka"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6411810000977",
+        "url": "https://www.s-kaupat.fi/tuote/pakkasmarja-100-suomalainen-mustikka-200g/6411810000977",
+        "cents": 435,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6408430006007",
+    "name": "appelsiinimehu",
+    "title": "Valio appelsiinitäysmehu",
+    "unit": "1 l",
+    "aliases": [
+      "appelsiinimehua",
+      "mehu",
+      "mehua",
+      "appelsiinitäysmehu"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430006007",
+        "url": "https://www.s-kaupat.fi/tuote/valio-appelsiinitaysmehu-1-l-perinteinen/6408430006007",
+        "cents": 295,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430006007",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-appelsiinitaysmehu-1l-6408430006007",
+        "cents": 299,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6416453095014",
+    "name": "suklaa",
+    "title": "Karl Fazer maitosuklaa",
+    "unit": "180 g",
+    "aliases": [
+      "suklaata",
+      "fazerin sininen",
+      "suklaalevy",
+      "maitosuklaa"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6416453095014",
+        "url": "https://www.s-kaupat.fi/tuote/karl-fazer-maitosuklaalevy-180g/6416453095014",
+        "cents": 375,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6416453095014",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/karl-fazer-suklaalevy-180g-sininen-6416453095014",
+        "cents": 375,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6410380041663",
+    "name": "sipsit",
+    "title": "Taffel Chips",
+    "unit": "250 g",
+    "aliases": [
+      "sipsejä",
+      "perunalastut"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6410380041663",
+        "url": "https://www.s-kaupat.fi/tuote/taffel-chips-classic-suolattu-sipsi-250g/6410380041663",
+        "cents": 279,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6410380041663",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/taffel-sipsipussi-250g-classic-chips-6410380041663",
+        "cents": 278,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430005000",
+    "name": "kinuskijäätelö",
+    "title": "Valio Kreisi Kinuski",
+    "unit": "480 ml",
+    "aliases": [
+      "kreisi kinuski"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430005000",
+        "url": "https://www.s-kaupat.fi/tuote/valio-jaatelo-kreisi-kinuski-laktoositon-480-ml/6408430005000",
+        "cents": 599,
+        "date": "2026-12-24"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430005000",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-jaatelo-480-ml-kreisi-kinuski-lakt-6408430005000",
+        "cents": 599,
+        "date": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "6413200330206",
+    "name": "vessapaperi",
+    "title": "Lotus Soft Embo",
+    "unit": "8 rll",
+    "aliases": [
+      "wc paperi",
+      "wc-paperi",
+      "vessapaperia",
+      "wc-paperia"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6413200330206",
+        "url": "https://www.s-kaupat.fi/tuote/lotus-soft-embo-wc-paperi-8-rll/6413200330206",
+        "cents": 459,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6413200034067",
+    "name": "talouspaperi",
+    "title": "Lotus Emilia",
+    "unit": "4 rll",
+    "aliases": [
+      "talouspaperia"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6413200034067",
+        "url": "https://www.s-kaupat.fi/tuote/lotus-emilia-design-talouspaperi-4-rll/6413200034067",
+        "cents": 345,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "8700216667999",
+    "name": "astianpesuaine",
+    "title": "Fairy Original",
+    "unit": "450 ml",
+    "aliases": [
+      "fairy",
+      "tiskiaine"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "8700216667999",
+        "url": "https://www.s-kaupat.fi/tuote/fairy-450ml-original-astianpesuaine/8700216667999",
+        "cents": 315,
+        "date": "2026-12-28"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Jumbo",
+        "ean": "8700216667999",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/fairy-450ml-original-astianpesuaine-8700216667999",
+        "cents": 315,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "2000503600002",
+    "name": "banaani",
+    "title": "Chiquita banaani",
+    "unit": "1 kpl",
+    "aliases": [
+      "banaania",
+      "banaaneja",
+      "banaanit",
+      "banaanin"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "2000503600002",
+        "url": "https://www.s-kaupat.fi/tuote/chiquita-banaani/2000503600002",
+        "cents": 33,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "2000604700007",
+    "name": "kurkku",
+    "title": "Kurkku, Suomi",
+    "unit": "1 kpl",
+    "aliases": [
+      "kurkkua",
+      "kurkut"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "2000604700007",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/kurkku-suomi-kg-2000604700007",
+        "cents": 140,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "2000614400003",
+    "name": "tomaatti",
+    "title": "Tomaatti, Suomi",
+    "unit": "1 kpl",
+    "aliases": [
+      "tomaattia",
+      "tomaatit",
+      "tomaatteja"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "2000614400003",
+        "url": "https://www.s-kaupat.fi/tuote/tomaatti-suomi/2000614400003",
+        "cents": 49,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "2000614400003",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/tomaatti-suomi-kg-2000614400003",
+        "cents": 37,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6410402008896",
+    "name": "porkkana",
+    "title": "Pirkka pesty porkkana",
+    "unit": "1 kg",
+    "aliases": [
+      "porkkanoita",
+      "porkkanat",
+      "porkkanaa"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6410402008896",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/pirkka-porkkana-1kg-suomi-1lk-6410402008896",
+        "cents": 119,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6414894500029",
+    "name": "sipulipussi",
+    "title": "Kotimaista sipuli",
+    "unit": "1 kg",
+    "aliases": [
+      "sipuli 1kg",
+      "sipulit 1kg",
+      "sipulipussi 1kg"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6414894500029",
+        "url": "https://www.s-kaupat.fi/tuote/kotimaista-sipuli-1kg/6414894500029",
+        "cents": 149,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "2003505600001",
+    "name": "omena",
+    "title": "Royal Gala -omena",
+    "unit": "1 kpl",
+    "aliases": [
+      "omenat",
+      "omenia",
+      "omenaa"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "2003505600001",
+        "url": "https://www.s-kaupat.fi/tuote/coop-omena-royal-gala/2003505600001",
+        "cents": 48,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6414894500135",
+    "name": "salaatti",
+    "title": "Kotimaista jääsalaatti",
+    "unit": "100 g",
+    "aliases": [
+      "salaattia",
+      "jääsalaatti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6414894500135",
+        "url": "https://www.s-kaupat.fi/tuote/kotimaista-jaasalaatti-100g-suomi/6414894500135",
+        "cents": 129,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "2000631800008",
+    "name": "paprika",
+    "title": "Punainen paprika",
+    "unit": "1 kpl",
+    "aliases": [
+      "paprikaa",
+      "punainen paprika"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "2000631800008",
+        "url": "https://www.s-kaupat.fi/tuote/paprika-punainen/2000631800008",
+        "cents": 173,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6408430015559",
+    "name": "kuohukerma",
+    "title": "Valio Luomu laktoositon kuohukerma",
+    "unit": "2 dl",
+    "aliases": [
+      "laktoositon kerma",
+      "laktoositon kuohukerma",
+      "kerma",
+      "kermaa",
+      "kuohukermaa"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430015559",
+        "url": "https://www.s-kaupat.fi/tuote/valio-luomutm-kuohukerma-laktoositon-2-dl/6408430015559",
+        "cents": 155,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6430064405000",
+    "name": "jäätelö",
+    "title": "Pingviini Wanhan Ajan Vanilja",
+    "unit": "1 l",
+    "aliases": [
+      "vaniljajäätelöä",
+      "vaniljajäätelö",
+      "jäätelöä"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6430064405000",
+        "url": "https://www.s-kaupat.fi/tuote/pingviini-wanhan-ajan-vanilja-kermajaatelo-kotipakkaus-1l540g/6430064405000",
+        "cents": 269,
+        "date": "2026-12-27"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6430064405000",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/pingviini-jaatelo-1l-wanhan-ajan-vanilja-6430064405000",
+        "cents": 279,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430037711",
+    "name": "sulatejuusto",
+    "title": "Valio Koskenlaskija",
+    "unit": "250 g",
+    "aliases": [
+      "koskenlaskija"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430037711",
+        "url": "https://www.s-kaupat.fi/tuote/valio-koskenlaskijar-perinteinen-sulatejuusto-laktoositon-e250-g/6408430037711",
+        "cents": 339,
+        "date": "2026-12-26"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430037711",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/koskenlaskija-sulatej-250g-perinteinen-6408430037711",
+        "cents": 339,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "5711953182419",
+    "name": "salaattijuusto",
+    "title": "Apetina salaattijuusto",
+    "unit": "410/200 g",
+    "aliases": [
+      "apetina"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "5711953182419",
+        "url": "https://www.s-kaupat.fi/tuote/apetina-original-410200g-salaattijuustokuutiot-suolaliemessa/5711953182419",
+        "cents": 285,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "5711953182419",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/apetina-original-kuutiot-410g200g-5711953182419",
+        "cents": 285,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "8000430133035",
+    "name": "mozzarella",
+    "title": "Galbani mozzarella",
+    "unit": "125 g",
+    "aliases": [
+      "mozzarellaa"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "8000430133035",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/galbani-mozzarella-125g-vedessa-8000430133035",
+        "cents": 209,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408520009727",
+    "name": "kylmäsavulohi",
+    "title": "Kalaneuvos kylmäsavukirjolohi",
+    "unit": "150 g",
+    "aliases": [
+      "kylmäsavukirjolohi"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408520009727",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/kalaneuvos-kylmasavkirjolohif-150g-siivu-6408520009727",
+        "cents": 799,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "7622210664181",
+    "name": "kaakao",
+    "title": "O’boy Original",
+    "unit": "450 g",
+    "aliases": [
+      "oboy",
+      "kaakaojauhe"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7622210664181",
+        "url": "https://www.s-kaupat.fi/tuote/oboy-original-kaakaojuomajauhe-450g/7622210664181",
+        "cents": 519,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "7622210664181",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/oboy-original-kaakaojuomajauhe-450g-7622210664181",
+        "cents": 539,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "7311142102006",
+    "name": "mysli",
+    "title": "Finax Sunt & Gott Original",
+    "unit": "1 kg",
+    "aliases": [
+      "mysliä"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7311142102006",
+        "url": "https://www.s-kaupat.fi/tuote/finax-sunt-and-gott-original-aito-mysli-ilman-lisattya-sokeria-1-kg/7311142102006",
+        "cents": 369,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "7340191182530",
+    "name": "maapähkinävoi",
+    "title": "Coop maapähkinävoi",
+    "unit": "350 g",
+    "aliases": [
+      "maapähkinävoita"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7340191182530",
+        "url": "https://www.s-kaupat.fi/tuote/coop-maapahkinavoi-smooth-350-g/7340191182530",
+        "cents": 239,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6408430026333",
+    "name": "maustamaton jogurtti",
+    "title": "Valio Luomu luonnonjogurtti",
+    "unit": "1 kg",
+    "aliases": [
+      "luonnonjogurtti",
+      "maustamaton jugurtti"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430026333",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-luomu-luonnonjogurtti-1kg-lkton-6408430026333",
+        "cents": 309,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6411300164653",
+    "name": "tumma kahvi",
+    "title": "Juhla Mokka Tumma Paahto",
+    "unit": "500 g",
+    "aliases": [
+      "juhla mokka tumma paahto",
+      "kahvi tumma"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6411300164653",
+        "url": "https://www.s-kaupat.fi/tuote/paulig-juhla-mokka-tumma-paahto-kahvi-suodatinjauhatus-500g/6411300164653",
+        "cents": 839,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6408430002016",
+    "name": "jogurtti 200 g",
+    "title": "Valio mansikkajogurtti",
+    "unit": "200 g",
+    "aliases": [
+      "pikkujogurtti",
+      "jugurtti pieni",
+      "jogurtti pieni",
+      "mansikkajogurtti 200 g",
+      "jugurtti 200 g"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430002016",
+        "url": "https://www.s-kaupat.fi/tuote/valiojogurttir-mansikka-laktoositon-200-g/6408430002016",
+        "cents": 62,
+        "date": "2026-12-28"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430002016",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valiojogurtti-200g-mansikka-laktoositon-6408430002016",
+        "cents": 67,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6414894501217",
+    "name": "peruna",
+    "title": "Kotimaista yleisperuna",
+    "unit": "2 kg",
+    "aliases": [
+      "perunat",
+      "perunoita",
+      "perunaa",
+      "yleisperuna"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6414894501217",
+        "url": "https://www.s-kaupat.fi/tuote/kotimaista-yleisperuna-2-kg/6414894501217",
+        "cents": 159,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "8720608009268",
+    "name": "tee",
+    "title": "Lipton Yellow Label",
+    "unit": "50 pss",
+    "aliases": [
+      "teetä",
+      "musta tee",
+      "lipton",
+      "teepussit"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "8720608009268",
+        "url": "https://www.s-kaupat.fi/tuote/lipton-musta-tee-yellow-label-100g-50p/8720608009268",
+        "cents": 309,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "8720608009268",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/lipton-yellow-label-musta-tee-50ps-8720608009268",
+        "cents": 315,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6409100061098",
+    "name": "kalkkunaleike",
+    "title": "HK Ohuen ohut palvikalkkuna",
+    "unit": "200 g",
+    "aliases": [
+      "kalkkunaa",
+      "kalkkuna",
+      "palvikalkkuna"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409100061098",
+        "url": "https://www.s-kaupat.fi/tuote/hk-ohuen-ohut-palvikalkkuna-200-g/6409100061098",
+        "cents": 219,
+        "date": "2026-12-26"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409100061098",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/hk-ohuen-ohut-palvikalkkuna-200g-6409100061098",
+        "cents": 279,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430039432",
+    "name": "juusto",
+    "title": "Valio Oltermanni",
+    "unit": "1 kg",
+    "aliases": [
+      "oltermanni",
+      "juustoa",
+      "kermajuusto",
+      "valio oltermanni",
+      "oltermanni juusto"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430039432",
+        "url": "https://www.s-kaupat.fi/tuote/valio-oltermannir-alkuperainen-kermajuusto-e1-kg/6408430039432",
+        "cents": 672,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430039432",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-oltermanni-kermajuusto-1kg-6408430039432",
+        "cents": 682,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6411000004310",
+    "name": "hammastahna",
+    "title": "Pepsodent Xylitol",
+    "unit": "75 ml",
+    "aliases": [
+      "hammastahnaa",
+      "pepsodent"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6411000004310",
+        "url": "https://www.s-kaupat.fi/tuote/pepsodent-xylitol-hammastahna-fluori-ja-ksylitolipitoinen-75-ml/6411000004310",
+        "cents": 175,
+        "date": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "2000528900002",
+    "name": "sitruuna",
+    "title": "Sitruuna",
+    "unit": "1 kpl",
+    "aliases": [
+      "sitruunat",
+      "sitruunaa"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "2000528900002",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/sitruuna-kg-2000528900002",
+        "cents": 55,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "2000329500005",
+    "name": "sipuli",
+    "title": "Peltokuivattu sipuli",
+    "unit": "1 kpl",
+    "aliases": [
+      "keltasipuli",
+      "irtosipuli",
+      "sipulia",
+      "sipulit",
+      "sipuleita"
+    ],
+    "offers": [
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "2000329500005",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/sipuli-peltokuivattu-kg-2000329500005",
+        "cents": 15,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430000418",
+    "name": "täysmaito",
+    "title": "Valio Luomu vanhanajan täysmaito",
+    "unit": "1 l",
+    "aliases": [
+      "täysmaitoa",
+      "punainen maito"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430000418",
+        "url": "https://www.s-kaupat.fi/tuote/valio-luomutm-vanhanajan-taysmaito-1-l/6408430000418",
+        "cents": 155,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "7310130009716",
+    "name": "linssit",
+    "title": "GoGreen punaiset linssit",
+    "unit": "380 g",
+    "aliases": [
+      "punaiset linssit",
+      "linssejä"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7310130009716",
+        "url": "https://www.s-kaupat.fi/tuote/gogreen-punaiset-linssit-380g/7310130009716",
+        "cents": 145,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "7310130009716",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/gogreen-punaiset-linssit-380230g-7310130009716",
+        "cents": 159,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "7310130009822",
+    "name": "kikherneet",
+    "title": "GoGreen luomukikherneet",
+    "unit": "380 g",
+    "aliases": [
+      "kikherneitä",
+      "kikherne"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7310130009822",
+        "url": "https://www.s-kaupat.fi/tuote/gogreen-luomu-kikherneet-380g/7310130009822",
+        "cents": 149,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "7310130009822",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/gogreen-kikherneet-380230g-luomu-7310130009822",
+        "cents": 169,
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "6416419130988",
+    "name": "tofu",
+    "title": "Jalotofu marinoitu",
+    "unit": "300 g",
+    "aliases": [
+      "tofua",
+      "jalotofu"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6416419130988",
+        "url": "https://www.s-kaupat.fi/tuote/jalotofu-marinoitu-tofu-300g-luomu/6416419130988",
+        "cents": 345,
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "8410179100708",
+    "name": "oliiviöljy",
+    "title": "Borges luomuoliiviöljy",
+    "unit": "500 ml",
+    "aliases": [
+      "oliiviöljy",
+      "oliiviöljyä"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "8410179100708",
+        "url": "https://www.s-kaupat.fi/tuote/borges-luomu-ekstra-neitsytoliivioljy-500ml/8410179100708",
+        "cents": 875,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "8410179100708",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/borges-neitsytoliivioljy-500ml-luomu-8410179100708",
+        "cents": 919,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6438460111686",
+    "name": "muusiperuna",
+    "title": "Kotimaista muusiperuna",
+    "unit": "1 kg",
+    "aliases": [
+      "muusiperunat",
+      "muusiperunoita",
+      "peruna 1 kg",
+      "perunat 1 kg"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6438460111686",
+        "url": "https://www.s-kaupat.fi/tuote/kotimaista-muusiperuna-1-kg/6438460111686",
+        "cents": 99,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "8720181312380",
+    "name": "pyykinpesuaine",
+    "title": "Omo Color pyykinpesuaine",
+    "unit": "920 ml",
+    "aliases": [
+      "omo",
+      "pyykinpesuneste",
+      "pesuaine"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "8720181312380",
+        "url": "https://www.s-kaupat.fi/tuote/omo-color-nestemainen-pyykinpesuaine-varillisille-vaatteille-920-ml-23-pesua/8720181312380",
+        "cents": 539,
+        "date": "2026-12-28"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Jumbo",
+        "ean": "8720181312380",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/omo-pyykinpesuneste-920ml-color-8720181312380",
+        "cents": 579,
+        "date": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "7311311004803",
+    "name": "kaneli",
+    "title": "Santa Maria jauhettu kaneli",
+    "unit": "55 g",
+    "aliases": [
+      "kanelia"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7311311004803",
+        "url": "https://www.s-kaupat.fi/tuote/santa-maria-kaneli-jauhettu-55-g/7311311004803",
+        "cents": 129,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "7311311004803",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/santa-maria-kaneli-jauhettu-55g-7311311004803",
+        "cents": 135,
+        "date": "2026-12-29"
+      }
+    ]
+  }
+]

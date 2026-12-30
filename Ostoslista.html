@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315e46">
+  <meta name="referrer" content="no-referrer">
+  <title>Ostoslista – kaikki tarpeellinen yhdellä silmäyksellä</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23315e46'/%3E%3Cpath d='M9 10h14l2 15H7zM12 13V9a4 4 0 018 0v4' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #19291f;
+  --muted: #596d60;
+  --green: #315e46;
+  --dark: #204632;
+  --mint: #e9f1e7;
+  --paper: #fffefa;
+  --line: #e1e8df;
+  --focus: #6a9473;
+  --red: #993d30;
+  --height: 50px;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(24px, 5vh, 60px) 20px;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 12% 8%, #dfead8b3, transparent 42%), #f4f6ef;
+  font: 1rem/1.45 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { width: min(100%, 750px); margin: 0 auto }
+p, h1, h2, h3, ul { margin: 0 }
+button, input, textarea { font: inherit; color: inherit; min-width: 0 }
+button {
+  background: transparent; padding: 0; border: 0; cursor: pointer; display: inline-flex;
+  align-items: center; justify-content: center; gap: 7px; border-radius: 10px;
+  font-size: .9rem; font-weight: 650; transition: background .16s, color .16s, transform .16s;
+}
+button:disabled { cursor: default; opacity: .46 }
+button:focus-visible, .selection input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+button:active:not(:disabled) { transform: scale(.975) }
+svg:not(.art) {
+  flex: none; width: 18px; height: 18px; stroke: currentColor; fill: none;
+  stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; pointer-events: none;
+}
+svg.icons { position: absolute; width: 0; height: 0; overflow: hidden }
+.topline, .list-heading, footer, .dlg-head, .edit-summary, .parts p {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.topline {
+  margin: 0 4px 17px; color: var(--green); font-size: .75rem; font-weight: 750;
+  letter-spacing: .13em; text-transform: uppercase;
+}
+#status {
+  display: inline-flex; align-items: center; gap: 7px; color: var(--muted);
+  font-size: .8rem; font-weight: 550; letter-spacing: normal; text-transform: none;
+}
+#status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #699773 }
+#status.warn::before { background: #bb602a }
+.card {
+  overflow: hidden; border-radius: 28px; background: var(--paper); border: 1px solid #ffffffc0;
+  box-shadow: 0 24px 70px #273b2d17, 0 3px 7px #273b2d05;
+}
+header {
+  position: relative; overflow: hidden; padding: 33px 40px 32px;
+  color: white; background: linear-gradient(128deg,#315e46,#3f7055);
+}
+header > div { position: relative; z-index: 1 }
+.eyebrow { font-size: .72rem; color: #d3e2d4; letter-spacing: .16em; font-weight: 700; text-transform: uppercase }
+h1 { margin: 6px 0 8px; font: 400 clamp(2.4rem, 7vw, 3.2rem)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.04em }
+.subtitle { color: #edf4ea; font-size: .96rem }
+.art { position: absolute; width: 225px; bottom: -6px; right: 3%; transform: rotate(5deg); pointer-events: none }
+.content { padding: 25px 38px 21px }
+.fields { display: grid; align-items: end; gap: 12px }
+#add-form { grid-template-columns: minmax(0,1fr) 126px 117px 108px; margin-bottom: 27px }
+.fields label, #live-tools label { display: block; font-size: .875rem; font-weight: 650; color: var(--dark) }
+.fields > * { min-width: 0 }
+input:not([type=checkbox]), textarea, .stepper {
+  display: block; width: 100%; background: #fff; border: 1px solid #d5dfd4;
+  border-radius: 13px; font-size: 1rem; color: var(--ink); font-weight: 450;
+}
+input:not([type=checkbox]), .stepper { height: var(--height) }
+input:not([type=checkbox]) { padding: 0 13px; font-variant-numeric: tabular-nums }
+input::placeholder { color: #718075; opacity: 1 }
+.product input, .currency, .stepper, #live-url { margin-top: 6px }
+input:not([type=checkbox]):focus, textarea:focus, .stepper:focus-within {
+  outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px #507d5b22;
+}
+.stepper { display: flex; align-items: center; padding: 0 3px }
+.stepper button { width: 32%; height: 88%; color: var(--green) }
+.stepper input:not([type=checkbox]) { width: 36%; height: 95%; padding: 0; text-align: center; border: none; box-shadow: none }
+.currency { display: block; position: relative }
+.currency span { position: absolute; top: 50%; transform: translateY(-50%); right: 13px; color: var(--muted); font-weight: 500; pointer-events: none }
+.currency input:not([type=checkbox]) { padding-right: 29px }
+.primary { padding: 0 15px; height: var(--height); border-radius: 13px; color: white; background: var(--green); font-size: .96rem }
+.primary:hover { background: var(--dark) }
+.primary svg { stroke-width: 2.2 }
+.notice, .error, #missing { font-size: .875rem; line-height: 1.4; color: var(--red) }
+.error, .edit-summary, .fields .actions { grid-column: 1 / -1 }
+.notice { padding: 10px 12px; margin: 0 0 18px; border-radius: 10px; background: #fff1de }
+.list-heading { flex-wrap: wrap; margin-bottom: 7px }
+h2 { font-size: 1.04rem; letter-spacing: -.02em }
+#count { font-weight: 550; font-size: .92rem; color: var(--muted) }
+.filters { display: flex; gap: 2px; padding: 4px; background: #f0f3ed; border-radius: 12px }
+.filters button { color: var(--muted); font-size: .875rem; padding: 7px 12px; border-radius: 9px; font-weight: 600 }
+.filters button[aria-pressed=true] { color: var(--dark); background: white; box-shadow: 0 1px 5px #25372a22 }
+.filters button:hover, .stepper button:hover { color: var(--green); background: #ffffffb0 }
+#items { list-style: none; padding: 0 }
+.item { display: flex; align-items: center; gap: 3px; min-height: 74px; padding: 6px 0 }
+.item + .item { border-top: 1px solid var(--line) }
+.item button { min-height: 42px }
+.tick { flex: 0 0 42px; margin-left: -7px }
+.tick span { display: grid; place-items: center; width: 25px; height: 25px; background: #fff; border: 1.5px solid #98b19e; border-radius: 8px; color: transparent }
+.tick[aria-pressed=true] span { background: var(--green); color: white; border-color: var(--green) }
+.tick span svg { stroke-width: 2.5 }
+.tick:hover span { border-color: var(--green) }
+.details { flex: 1; align-items: flex-start; flex-direction: column; gap: 2px; padding: 5px 3px; text-align: left; font-size: 1rem }
+.details-name, .equation { overflow-wrap: anywhere; max-width: 100% }
+.equation { font-weight: 450; color: var(--muted); font-size: .875rem }
+.bought .details-name { text-decoration: line-through; color: var(--muted) }
+.subtotal { font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--dark); padding: 5px 8px; overflow-wrap: anywhere; text-align: right; max-width: 40% }
+.no-price { font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; font-weight: 550 }
+.icon { flex: 0 0 39px; height: 40px; color: var(--muted) }
+.icon:hover, .subtotal:hover, .quiet:hover { background: var(--mint); color: var(--dark) }
+.remove:hover, #clear-bought:enabled:hover { color: var(--red); background: #faede7 }
+.empty { display: grid; justify-items: center; align-content: center; min-height: 153px; text-align: center; padding: 16px 0 }
+.empty span { display: grid; place-items: center; width: 46px; height: 46px; color: var(--green); border-radius: 15px; background: var(--mint); margin-bottom: 9px }
+.empty svg { width: 25px; height: 25px; stroke-width: 1.5 }
+h3 { font-size: 1rem; font-weight: 650 }
+.empty p { font-size: .9rem; color: var(--muted); margin: 4px 0 0 }
+.totals {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  font-variant-numeric: tabular-nums; background: #ecf3e9; margin-top: 16px;
+  color: var(--dark); border-radius: 17px; padding: 18px 22px; gap: 12px;
+}
+.sum { min-width: 0 }
+.sum > span { display: block; font-weight: 600; font-size: .93rem }
+.sum strong { display: block; font-weight: 650; font-size: 1.82rem; letter-spacing: -.04em; line-height: 1.2; margin-top: 3px; overflow-wrap: anywhere }
+.parts { display: grid; min-width: 0; border-left: 1px solid #ccddcb; gap: 6px; padding-left: 23px }
+.parts p { flex-wrap: wrap; gap: 3px; font-size: .92rem }
+.parts strong { overflow-wrap: anywhere; font-weight: 650 }
+#missing { grid-column: 1 / -1; padding-top: 9px; border-top: 1px solid #ccddcb; color: #664f23 }
+footer { margin-top: 17px; gap: 6px }
+#progress { font-size: .86rem; color: var(--muted) }
+.quiet, #clear-bought { min-height: 42px; padding: 8px 12px; color: var(--green); font-size: .875rem }
+.quiet { border: 1px solid #cfddce; background: #fffefa }
+#clear-bought { color: var(--muted); margin-right: -6px; padding: 8px 6px }
+dialog {
+  width: min(445px, calc(100% - 24px)); max-width: 100%; max-height: 90vh; max-height: 90dvh;
+  overflow-y: auto; padding: 24px; border: 0; border-radius: 23px; color: var(--ink);
+  background: var(--paper); box-shadow: 0 20px 70px #071f1430;
+}
+dialog::backdrop { background: #10271975 }
+.dlg-head { margin: -4px -6px 15px 0 }
+.dlg-head h2 { font: 400 1.85rem Georgia,serif; color: var(--dark); letter-spacing: -.035em }
+#edit-form { grid-template-columns: minmax(123px, .9fr) 1fr }
+#edit-form .product { grid-column: 1/-1 }
+.edit-summary { background: var(--mint); padding: 14px; border-radius: 13px; margin: 4px 0 }
+.actions { display: flex; align-items: stretch; gap: 9px; flex-wrap: wrap }
+.actions button { flex: auto; min-height: 46px; height: auto; padding: 10px 11px; border-radius: 12px }
+dialog p, .selection { font-size: .92rem; color: var(--muted) }
+.selection { margin: 14px 0 9px; display: flex; align-items: center; gap: 9px; color: var(--ink) }
+.selection input { width: 18px; height: 18px; margin: 0; accent-color: var(--green) }
+textarea { min-height: 95px; resize: vertical; padding: 11px; margin-bottom: 12px }
+.files { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 20px }
+.files p, #live-tools p { margin: 6px 0 12px }
+#live-tools button { margin: 9px 0 20px }
+#share-log { margin-top: 12px; font-weight: 650; color: var(--green) }
+#toast {
+  position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 15px; width: max-content; max-width: calc(100% - 24px);
+  border-radius: 14px; background: #1b3929; color: white; padding: 7px 16px; box-shadow: 0 4px 14px #0001; font-size: .92rem;
+}
+#toast button { color: #e0edb6; padding: 9px 5px }
+@media (max-width: 730px) {
+  .content { padding: 22px 24px }
+  header { padding: 30px 26px 26px }
+  .art { width: 190px; right: 0 }
+  #add-form { grid-template-columns: 1fr 1fr 1fr; gap: 10px }
+  #add-form .product { grid-column: 1 / -1 }
+  #add-form .stepper { justify-content: space-between }
+}
+@media (max-width: 550px) {
+  body { padding: 20px 10px 36px }
+  .card { border-radius: 21px }
+  .content { padding: 18px 16px 15px }
+  header { padding: 25px 19px }
+  .subtitle { display: none }
+  h1 { margin-bottom: 0 }
+  .art { width: 156px; right: -9px }
+  .eyebrow { font-size: .64rem; letter-spacing: .12em }
+  .topline { margin: 0 3px 12px; font-size: .66rem; letter-spacing: .08em }
+  #status { font-size: .72rem }
+  #add-form { grid-template-columns: minmax(100px, 1.15fr) minmax(84px, 1fr) minmax(70px,.92fr); gap: 9px; margin-bottom: 20px }
+  #add { padding: 0 8px; gap: 4px }
+  .list-heading { gap: 9px }
+  .filters { width: 100% }
+  .filters button { flex: auto; padding: 8px 5px }
+  .item { gap: 1px }
+  .item .icon { flex-basis: 34px }
+  .tick { flex-basis: 38px; margin-left: -6px }
+  .details { padding: 4px 1px }
+  .subtotal { padding: 3px; max-width: 30%; font-size: .94rem }
+  .no-price { font-size: .84rem }
+  .equation { font-size: .82rem }
+  .empty { min-height: 135px }
+  .totals { gap: 10px; padding: 14px; grid-template-columns: .85fr 1.15fr }
+  .parts { padding-left: 12px }
+  .parts p { font-size: .84rem }
+  .sum strong { font-size: 1.44rem }
+  footer { flex-wrap: wrap; margin-top: 10px }
+  #progress:not(:empty) { order: -1; width: 100%; margin: 0 0 3px; text-align: center }
+  dialog { padding: 20px }
+}
+@media (max-width: 375px) {
+  .content { padding-inline: 12px }
+  #add-form { gap: 6px }
+  #add svg { display: none }
+  .totals { grid-template-columns: 1fr }
+  .parts { border: 0; padding: 0 }
+  input:not([type=checkbox]) { padding-inline: 8px }
+  .currency input:not([type=checkbox]) { padding-right: 22px }
+  .currency span { right: 8px }
+  .art { width: 135px }
+  #edit-form { gap: 9px }
+  .topline { flex-wrap: wrap; gap: 5px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+/* Hinta-arviot ja lähdevertailu */
+.price-bar { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin: -4px 0 17px; padding-bottom:14px; border-bottom:1px solid var(--line); font-size:.9rem; }
+.price-bar label { color:var(--dark); font-weight:650 }
+.price-bar select { min-width:0; max-width:100%; background:#edf3e9; color:var(--dark); border:1px solid #d5e0d1; border-radius:10px; padding:8px 10px; font:inherit; font-weight:550; cursor:pointer }
+.view-prices { color:var(--green); margin-left:auto; padding:8px 2px; text-decoration:underline; text-underline-offset:3px; text-align:left }
+#edit-browse {grid-column:1/-1;margin:0 auto 0 0;padding:0}
+.price-hint { grid-column:1/-1; background:#f0f5ed; color:var(--dark); font-size:.88rem; padding:11px 14px; border-radius:12px; font-weight:600 }
+.sources {display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.sources:not(:empty) {margin-top:7px}
+.sources a, .suggest { color:var(--green); font-size:.86rem; font-weight:500; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; text-align:left }
+.sources a:hover,.suggest:hover { color:var(--ink) }
+.estimated { color:#3e704c; font-size:.81rem; font-weight:550; overflow-wrap:anywhere; max-width:100% }
+#price-detail { grid-column:1/-1; border-top:1px solid #cfdfcb; padding-top:9px; font-size:.86rem }
+.old, .age {color:#824715}
+.footnote {text-align:center; font-size:.815rem; color:var(--muted); margin:14px 0 0}
+#prices {width:min(540px,calc(100% - 24px)); padding:24px; overflow:hidden}
+#prices[open] {display:flex;flex-direction:column; max-height:88vh; max-height:88dvh}
+#prices .dlg-head{flex:none}
+#price-note { color:var(--green); margin:8px 0 0; font-size:.86rem }
+#search-prices {flex:none; margin:16px 0 8px}
+#catalog-items {list-style:none;padding:0 6px 6px 2px;overflow:auto; min-height:0;overscroll-behavior:contain}
+#catalog-items li {padding:12px 0 14px;border-bottom:1px solid var(--line)}
+#catalog-items strong::first-letter {text-transform:uppercase}
+.sample-head {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.sample-head button {min-height:37px; padding:5px 9px; font-size:.87rem;background:var(--mint)}
+.sample-head button:hover {color:white;background:var(--green)}
+#no-hits{margin:8px 0}
+@media (max-width:510px) {
+  .price-bar {font-size:.875rem; gap:6px; margin-top:-1px; margin-bottom:13px; padding-bottom:12px}
+  .price-bar select {padding:8px 6px; flex:auto; width:160px}
+  .price-bar label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #prices {padding:16px}
+  #prices p {font-size:.85rem}
+  .price-hint {padding:10px}
+  .sample-head button {font-size:.84rem}
+  .estimated {font-size:.77rem}
+}
+@media (max-height:510px) { #prices[open] {display:block;overflow:auto} #catalog-items{overflow:visible} }
+
+</style>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8ZM9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l5-1 11-11a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="5" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5q0-2 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+  </svg>
+  <main>
+    <div class="topline">
+      <span>Pieni apu arkeen</span>
+      <span id="status" role="status">Avataan listaa…</span>
+    </div>
+    <section class="card" aria-labelledby="app-title">
+      <header>
+        <div>
+          <p class="eyebrow">Kauppareissua varten</p>
+          <h1 id="app-title">Ostoslista</h1>
+          <p class="subtitle">Kaikki tarpeellinen yhdellä silmäyksellä.</p>
+        </div>
+        <svg class="art" viewBox="0 0 230 176" aria-hidden="true" fill="none">
+          <circle cx="145" cy="103" r="78" fill="#e1edce" opacity=".12"/>
+          <g stroke="#e6efcf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M28 52v18m-9-9h18M199 37v20m-10-10h20M190 117v12m-6-6h12" opacity=".67"/>
+            <g transform="rotate(-23 81 72)">
+              <rect x="64" y="7" width="34" height="121" rx="17" fill="#d7ae69"/>
+              <path d="M66 31q19 1 27-9M65 49q20 2 30-10M66 67q18 1 28-9M66 85q18 1 26-9" stroke="#fff1cd" stroke-width="3"/>
+            </g>
+            <path d="M104 85q-3-13-3-19c0-10 8-11 8-21V26h17v18c0 11 8 11 8 23v20" fill="#8caf91"/>
+            <rect x="107" y="21" width="21" height="8" rx="2.2" fill="#f3deb6"/>
+            <path d="M114 35v11q0 7-6 13"/>
+            <g stroke="#c1dba9" fill="#669773">
+              <path d="M143 90q-24-30 2-61 16 24-2 61Z"/>
+              <path d="M147 90q-7-43 37-58-4 38-37 58Z"/>
+              <path d="M152 95q10-33 48-30-14 28-48 30Z"/>
+              <path d="M141 99q2-36 32-56m-30 26-1-25m11 44 31-16M162 68l-1-10m1 9 10-3" fill="none"/>
+            </g>
+            <path d="M87 102c-20-18-1-43 15-33 16-11 32 12 13 32Z" fill="#df8e6e"/>
+            <path d="M102 71q1-8-4-13m4 8q5-13 13-8-3 7-13 8Z" fill="#b5cd82"/>
+            <path d="M52 86q59 6 120-4l-16 84H68Z" fill="#eedab1" stroke="#f8ebd1" stroke-width="2"/>
+            <path d="M144 86l-9 78 21 2 16-84Z" fill="#c7ad7b" stroke="#d4b989"/>
+            <path d="M135 164l12-12 9 14m-9-14 12-67" stroke="#ad8e5c"/>
+            <path d="M78 103c-4-48 49-48 45 0" stroke="#355f48" stroke-width="3"/>
+            <path d="M102 116v29m-15-14h30m-25-10 20 20m0-20-20 20" stroke="#527c5e" stroke-width="2.8"/>
+          </g>
+        </svg>
+      </header>
+      <div class="content">
+        <p id="start-note" class="notice">Jos tämä ilmoitus jää näkyviin, avaa ladattu tiedosto selaimessa. Tarkista, että JavaScript on käytössä ja sovelluksen tiedostot ovat samassa kansiossa.</p>
+        <p id="notice" class="notice" role="alert" hidden></p>
+        <div class="price-bar">
+          <label for="price-mode">Hinta-arvio</label>
+          <select id="price-mode" aria-label="Hinta-arvion lähde">
+            <option value="auto">Kauppojen keskiarvo</option>
+            <option value="s">S-kaupat</option>
+            <option value="k">K-Ruoka</option>
+            <option value="off">Ei käytössä</option>
+          </select>
+          <button type="button" class="view-prices" id="price-browse">Hinnasto</button>
+        </div>
+        <form id="add-form" class="fields" novalidate>
+          <label class="product">Tuote
+            <input id="item-input" type="text" maxlength="120" placeholder="Mitä tarvitset kaupasta?" autocomplete="off" required>
+          </label>
+          <div class="amount">
+            <label for="quantity">Määrä</label>
+            <div class="stepper">
+              <button type="button" aria-label="Vähennä määrää" data-step="-1"><svg><use href="#minus"/></svg></button>
+              <input id="quantity" type="text" value="1" inputmode="numeric" autocomplete="off">
+              <button type="button" aria-label="Lisää määrää" data-step="1"><svg><use href="#plus"/></svg></button>
+            </div>
+          </div>
+          <label class="price">Hinta / kpl
+            <span class="currency"><input id="price" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"><span aria-hidden="true">€</span></span>
+          </label>
+          <button type="submit" class="primary" id="add" aria-label="Lisää tuote"><svg><use href="#plus"/></svg>Lisää</button>
+          <div class="price-hint" id="add-hint" hidden>
+            <span id="add-hint-text" role="status"></span>
+            <div class="sources" id="add-sources"></div>
+          </div>
+          <p class="error" role="alert" hidden></p>
+        </form>
+
+        <div class="list-heading">
+          <h2>Tuotteet <span id="count"></span></h2>
+          <div class="filters" role="group" aria-label="Suodata tuotteita">
+            <button type="button" data-filter="all" aria-pressed="true">Kaikki</button>
+            <button type="button" data-filter="active" aria-pressed="false">Ostettavat</button>
+            <button type="button" data-filter="bought" aria-pressed="false">Ostetut</button>
+          </div>
+        </div>
+        <ul id="items" aria-label="Ostoslista"></ul>
+        <div id="empty" class="empty">
+          <span><svg><use href="#bag"/></svg></span>
+          <h3 id="empty-title">Lista on vielä tyhjä</h3>
+          <p id="empty-copy">Lisää ensimmäinen tuote yllä olevaan kenttään.</p>
+        </div>
+        <div class="totals" aria-live="polite" aria-atomic="true">
+          <div class="sum"><span id="total-label">Yhteensä</span><strong id="total">0,00 €</strong></div>
+          <div class="parts"><p>Ostamatta <strong id="remaining">0,00 €</strong></p><p>Ostettu <strong id="purchased">0,00 €</strong></p></div>
+          <p id="price-detail" hidden></p>
+          <p id="missing" hidden></p>
+        </div>
+        <footer>
+          <button id="sharing" class="quiet"><svg><use href="#share"/></svg>Jaa lista</button>
+          <span id="progress"></span>
+          <button id="clear-bought" disabled><svg><use href="#trash"/></svg>Poista ostetut</button>
+        </footer>
+      </div>
+    </section>
+    <p class="footnote"><span id="net-state"></span><span aria-hidden="true"> · </span>Oma hinta ohittaa arvion.</p>
+  </main>
+  <template id="row">
+    <li class="item">
+      <button type="button" class="tick"><span><svg><use href="#done"/></svg></span></button>
+      <button type="button" class="details"><span class="details-name"></span><span class="equation"></span><span class="estimated" hidden></span></button>
+      <button type="button" class="subtotal"></button>
+      <button type="button" class="icon edit" title="Muokkaa"><svg><use href="#edit"/></svg></button>
+      <button type="button" class="icon remove" title="Poista"><svg><use href="#trash"/></svg></button>
+    </li>
+  </template>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <div class="dlg-head">
+      <h2 id="edit-title">Muokkaa tuotetta</h2>
+      <button type="button" class="icon" aria-label="Sulje" data-close><svg><use href="#close"/></svg></button>
+    </div>
+    <form class="fields" id="edit-form" novalidate>
+      <label class="product">Tuote<input id="edit-name" type="text" autocomplete="off" maxlength="120" required></label>
+      <div class="amount">
+        <label for="edit-quantity">Määrä</label>
+        <div class="stepper">
+          <button type="button" aria-label="Vähennä määrää" data-step="-1"><svg><use href="#minus"/></svg></button>
+          <input id="edit-quantity" inputmode="numeric" type="text" autocomplete="off">
+          <button type="button" aria-label="Lisää määrää" data-step="1"><svg><use href="#plus"/></svg></button>
+        </div>
+      </div>
+      <label class="price">Hinta / kpl
+        <span class="currency"><input id="edit-price" inputmode="decimal" type="text" placeholder="0,00" autocomplete="off"><span aria-hidden="true">€</span></span>
+      </label>
+      <p class="error" role="alert" hidden></p>
+      <div class="price-hint" id="edit-hint" hidden>
+            <span id="edit-hint-text" role="status"></span>
+            <div class="sources" id="edit-sources"></div>
+          </div>
+          <button type="button" class="view-prices" id="edit-browse">Avaa hinnasto</button>
+      <div class="edit-summary">Rivin summa <strong id="edit-total"></strong></div>
+      <div class="actions">
+        <button type="button" class="quiet" data-close>Peruuta</button>
+        <button type="submit" class="primary">Tallenna</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dlg-head">
+      <h2 id="share-title">Jaa lista</h2>
+      <button type="button" class="icon" aria-label="Sulje" data-close><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="live-tools" hidden>
+      <p>Samassa kotiverkossa voitte muokata yhteistä listaa. Jaa tämä osoite vain luotetulle henkilölle.</p>
+      <label>Yhteisen listan osoite<input type="text" readonly id="live-url"></label>
+      <button type="button" class="quiet" id="copy-url"><svg><use href="#copy-icon"/></svg>Kopioi osoite</button>
+    </div>
+    <p class="hint">Lähetä lista viestinä tai tallenna kopio, jonka voi avata toisella laitteella.</p>
+    <label class="selection"><input id="only-active" type="checkbox">Vain ostettavat tuotteet</label>
+    <textarea id="message" rows="6" readonly aria-label="Jaettava ostoslista"></textarea>
+    <div class="actions">
+      <button class="primary" id="copy"><svg><use href="#copy-icon"/></svg>Kopioi viesti</button>
+      <button class="quiet" id="native" hidden><svg><use href="#share"/></svg>Jaa…</button>
+    </div>
+    <div class="files">
+      <h3>Listan siirtäminen</h3>
+      <p>Tiedosto sisältää koko listan hintoineen. Tuonti lisää puuttuvat rivit ja säilyttää omat tuotteesi.</p>
+      <div class="actions">
+        <button class="quiet" id="export"><svg><use href="#download"/></svg>Tallenna kopio</button>
+        <button class="quiet" id="import"><svg><use href="#upload"/></svg>Tuo lista</button>
+      </div>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="share-log" role="status" hidden></p>
+  </dialog>
+  <dialog id="prices" aria-labelledby="prices-title">
+    <div class="dlg-head">
+      <h2 id="prices-title">Hinnasto</h2>
+      <button type="button" class="icon" aria-label="Sulje hinnasto" data-close><svg><use href="#close"/></svg></button>
+    </div>
+    <p>Hinta on yhden vertailutuotteen pakkaus- tai kappalehinta. Kahdesta hinnasta lasketaan keskiarvo. Myymälöiden hinnat vaihtelevat.</p>
+    <p id="price-note"></p>
+    <input id="search-prices" type="search" aria-label="Etsi vertailutuotetta" placeholder="Hae tuotetta, esimerkiksi maito" autocomplete="off">
+    <p id="no-hits" hidden>Tälle haulle ei löytynyt hintaa valituista kaupoista. Voit syöttää hinnan itse.</p>
+    <ul id="catalog-items" aria-label="Hintalähteet"></ul>
+  </dialog>
+  <template id="offer">
+    <li>
+      <div class="sample-head"><strong></strong><button type="button" class="quiet"></button></div>
+      <p class="sample"></p>
+      <p class="age" hidden>Yli viikon vanha arvio</p>
+      <div class="sources"></div>
+    </li>
+  </template>
+  <div id="toast" hidden><span id="toast-text" role="status"></span><button id="undo">Kumoa</button></div>
+  <script>
+"use strict";
+// Hinnat ovat senttejä. Kaupan havainto ja käyttäjän syöttämä hinta pidetään erillään.
+const Hinnat = (() => {
+  const products = /*HINNAT*/[{"id":"6408430000128","name":"maito","title":"Valio kevytmaito","unit":"1 l","aliases":["maitoa","kevytmaito","kevytmaitoa","valio kevytmaito","valio maito","maitopurkki","kevyttä maitoa","kevyt maito"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430000128","url":"https://www.s-kaupat.fi/tuote/valio-vapaan-lehman-kevytmaito-1-l/6408430000128","cents":135,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430000128","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-vapaan-lehman-kevytmaito-1l-6408430000128","cents":139,"date":"2026-12-30"}]},{"id":"6408430000104","name":"rasvaton maito","title":"Valio rasvaton maito","unit":"1 l","aliases":["rasvatonta maitoa","rasvatonmaito"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430000104","url":"https://www.s-kaupat.fi/tuote/valio-vapaan-lehman-rasvaton-maito-1-l/6408430000104","cents":125,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430000104","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-vapaan-lehman-rasvaton-maito-1l-6408430000104","cents":129,"date":"2026-12-29"}]},{"id":"6408430000258","name":"laktoositon maito","title":"Valio Eila kevytmaitojuoma","unit":"1 l","aliases":["laktoositon kevytmaito","laktoositonta maitoa","eila"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430000258","url":"https://www.s-kaupat.fi/tuote/valio-eilar-kevytmaitojuoma-1-l-laktoositon/6408430000258","cents":199,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430000258","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-eila-kevytmaitojuoma-1l-lakton-6408430000258","cents":209,"date":"2026-12-29"}]},{"id":"7394376616037","name":"kauramaito","title":"Oatly iKaffe","unit":"1 l","aliases":["kaurajuoma","kauramaitoa","kaurajuomaa","ikaffe","oatly ikaffe"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7394376616037","url":"https://www.s-kaupat.fi/tuote/oatly-ikaffe-kaurajuoma-1l/7394376616037","cents":194,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"7394376616037","url":"https://www.k-ruoka.fi/kauppa/tuote/oatly-ikaffe-kaurajuoma-kahvijuomiin-1l-7394376616037","cents":195,"date":"2026-12-29"}]},{"id":"6408430001934","name":"piimä","title":"Valio Gefilus rasvaton piimä","unit":"1 l","aliases":["piimää","gefilus piimä"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430001934","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-gefilus-rasvaton-piima-1l-6408430001934","cents":209,"date":"2026-12-29"}]},{"id":"6408430030002","name":"voi","title":"Valio normaalisuolainen voi","unit":"500 g","aliases":["voita","valio voi"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430030002","url":"https://www.s-kaupat.fi/tuote/valio-voi-normaalisuolainen-500-g/6408430030002","cents":385,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430030002","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-palavoi-500g-normaalisuolainen-6408430030002","cents":429,"date":"2026-12-29"}]},{"id":"6438207011613","name":"margariini","title":"Keiju 70 %","unit":"400 g","aliases":["margariinia","keiju","levite"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6438207011613","url":"https://www.s-kaupat.fi/tuote/keiju-laktoositon-kasvirasvalevite-70-400-g/6438207011613","cents":199,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6438207011613","url":"https://www.k-ruoka.fi/kauppa/tuote/keiju-kasvirasvalevite-400g-lton-70-6438207011613","cents":199,"date":"2026-12-29"}]},{"id":"6408430043019","name":"raejuusto","title":"Valio raejuusto","unit":"200 g","aliases":["raejuustoa"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430043019","url":"https://www.s-kaupat.fi/tuote/valio-raejuusto-200-g/6408430043019","cents":149,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430043019","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-raejuusto-200g-6408430043019","cents":149,"date":"2026-12-29"}]},{"id":"6408430042081","name":"maitorahka","title":"Valio pehmeä maitorahka","unit":"250 g","aliases":["rahka","rahkaa","maitorahkaa","valio rahka"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430042081","url":"https://www.s-kaupat.fi/tuote/valio-pehmea-maitorahka-maustamaton-250-g/6408430042081","cents":95,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430042081","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-pehmea-maitorahka-250-g-6408430042081","cents":95,"date":"2026-12-30"}]},{"id":"6408430021024","name":"jogurtti","title":"Valio mansikkajogurtti","unit":"1 kg","aliases":["jugurtti","jugurttia","jogurttia","mansikkajogurtti"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430021024","url":"https://www.s-kaupat.fi/tuote/valiojogurttir-mansikka-laktoositon-1-kg/6408430021024","cents":195,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430021024","url":"https://www.k-ruoka.fi/kauppa/tuote/valiojogurtti-1kg-mansikka-laktoositon-6408430021024","cents":199,"date":"2026-12-29"}]},{"id":"6408430014729","name":"ruokakerma","title":"Valio ruokakerma 15 %","unit":"2 dl","aliases":["ruokakermaa"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430014729","url":"https://www.s-kaupat.fi/tuote/valio-keittion-ruokakerma-15-uht-laktoositon-2-dl/6408430014729","cents":99,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430014729","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-keittion-eila-ruokakerma-2dl-uht-6408430014729","cents":139,"date":"2026-12-29"}]},{"id":"6408430004010","name":"kermaviili","title":"Valio kermaviili","unit":"200 g","aliases":["kermaviiliä"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430004010","url":"https://www.s-kaupat.fi/tuote/valio-keittion-kermaviili-200-g/6408430004010","cents":85,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430004010","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-keittion-kermaviili-200g-6408430004010","cents":85,"date":"2026-12-29"}]},{"id":"6431003105302","name":"kananmunat","title":"Kultamuna S/M","unit":"10 kpl","aliases":["munat","kananmunia","munia","kananmuna","munia 10 kpl","kananmunat 10","munat 10","munia 10"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6431003105302","url":"https://www.s-kaupat.fi/tuote/kultamuna-vapaa-kananmuna-sm10-530g/6431003105302","cents":255,"date":"2026-12-30"}]},{"id":"6437002001454","name":"leipä","title":"Vaasan Ruispalat","unit":"660 g","aliases":["leipää","ruisleipä","ruisleipää","ruispalat","vaasan ruispalat","ruispala"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6437002001454","url":"https://www.s-kaupat.fi/tuote/vaasan-ruispalat-660g-12-kpl-taysjyvaruispalaleipa/6437002001454","cents":225,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6437002001454","url":"https://www.k-ruoka.fi/kauppa/tuote/vaasan-ruispalat-12kpl660g-6437002001454","cents":233,"date":"2026-12-30"}]},{"id":"6411402159908","name":"paahtoleipä","title":"Fazer Paahto Täysjyvä","unit":"535 g","aliases":["paahtoleipää","täysjyväpaahto","paahto"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6411402159908","url":"https://www.s-kaupat.fi/tuote/fazer-paahto-taysjyva-535g-paahtoleipa/6411402159908","cents":219,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6411402159908","url":"https://www.k-ruoka.fi/kauppa/tuote/fazer-paahto-535g-taysjyva-6411402159908","cents":219,"date":"2026-12-29"}]},{"id":"6413467641404","name":"kauraleipä","title":"Fazer Puikula 100Kaura","unit":"240 g","aliases":["puikula","kaurapuikula"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6413467641404","url":"https://www.s-kaupat.fi/tuote/fazer-puikula-100kaura-4kpl-240g-kauraleipa/6413467641404","cents":159,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6413467641404","url":"https://www.k-ruoka.fi/kauppa/tuote/fazer-puikula-100kaura-4kpl240g-6413467641404","cents":175,"date":"2026-12-30"}]},{"id":"6411300000494","name":"kahvi","title":"Juhla Mokka suodatinjauhatus","unit":"500 g","aliases":["kahvia","juhla mokka","suodatinkahvi","paulig juhla mokka","kahvipaketti"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6411300000494","url":"https://www.s-kaupat.fi/tuote/paulig-juhla-mokka-kahvi-suodatinjauhatus-500g/6411300000494","cents":819,"date":"2026-12-30"}]},{"id":"6416597113919","name":"kaurahiutaleet","title":"Elovena kaurahiutaleet","unit":"1 kg","aliases":["kaurahiutaleita","puurohiutaleet","kaurahiutale","elovena"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6416597113919","url":"https://www.s-kaupat.fi/tuote/elovena-1kg-taysjyva-kaurahiutale/6416597113919","cents":225,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6416597113919","url":"https://www.k-ruoka.fi/kauppa/tuote/elovena-kaurahiutale-1kg-6416597113919","cents":225,"date":"2026-12-30"}]},{"id":"6416597011291","name":"vehnäjauho","title":"Sunnuntai erikoisvehnäjauho","unit":"2 kg","aliases":["vehna jauho","vehnäjauhot","jauhot","jauhoja","vehnäjauhoja","jauho","erikoisvehnäjauho"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6416597011291","url":"https://www.s-kaupat.fi/tuote/sunnuntai-2kg-erikois-vehnajauho/6416597011291","cents":259,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6416597011291","url":"https://www.k-ruoka.fi/kauppa/tuote/sunnuntai-erikoisvehnajauho-2kg-6416597011291","cents":285,"date":"2026-12-29"}]},{"id":"5701259100187","name":"sokeri","title":"Dansukker taloussokeri","unit":"1 kg","aliases":["sokeria","taloussokeri"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"5701259100187","url":"https://www.s-kaupat.fi/tuote/dansukker-suomalainen-taloussokeri-1kg/5701259100187","cents":119,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"5701259100187","url":"https://www.k-ruoka.fi/kauppa/tuote/dansukker-suomalainen-taloussokeri-1kg-5701259100187","cents":119,"date":"2026-12-29"}]},{"id":"5701027004129","name":"suola","title":"Jozo hieno jodioitu suola","unit":"1 kg","aliases":["suolaa","ruokasuola"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"5701027004129","url":"https://www.s-kaupat.fi/tuote/jozo-1kg-hieno-suola-jodioitu/5701027004129","cents":149,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"5701027004129","url":"https://www.k-ruoka.fi/kauppa/tuote/jozo-hieno-suola-1kg-jodioitu-5701027004129","cents":149,"date":"2026-12-30"}]},{"id":"6417700050725","name":"pasta","title":"Myllyn Paras makaroni","unit":"400 g","aliases":["pastaa","makaroni","makaronia","makarooni","makaronit","makaronipussi"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6417700050725","url":"https://www.s-kaupat.fi/tuote/myllyn-paras-makaroni-400g/6417700050725","cents":55,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6417700050725","url":"https://www.k-ruoka.fi/kauppa/tuote/myllyn-paras-makaroni-400g-6417700050725","cents":49,"date":"2026-12-30"}]},{"id":"6417700052767","name":"spagetti","title":"Myllyn Paras täysjyväspagetti","unit":"500 g","aliases":["spagettia","spaghetti"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6417700052767","url":"https://www.s-kaupat.fi/tuote/myllyn-paras-sportti-taysjyvaspagetti-500-g/6417700052767","cents":165,"date":"2026-12-26"}]},{"id":"5410673005861","name":"riisi","title":"Ben's Original pitkäjyväinen riisi","unit":"1 kg","aliases":["riisiä","pitkäjyväinen riisi"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"5410673005861","url":"https://www.s-kaupat.fi/tuote/bens-original-pitkajyvainen-riisi-1kg/5410673005861","cents":365,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"5410673005861","url":"https://www.k-ruoka.fi/kauppa/tuote/bens-original-pitkajyvainen-riisi-1kg-5410673005861","cents":365,"date":"2026-12-30"}]},{"id":"0000080042556","name":"tomaattimurska","title":"Mutti Polpa","unit":"400 g","aliases":["tomaattimurskaa","mutti"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"0000080042556","url":"https://www.s-kaupat.fi/tuote/mutti-polpa-hieno-tomaattimurska-400g/0000080042556","cents":104,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"0000080042556","url":"https://www.k-ruoka.fi/kauppa/tuote/mutti-tomaattimurska-400g-0000080042556","cents":104,"date":"2026-12-30"}]},{"id":"0000087157239","name":"ketsuppi","title":"Heinz tomaattiketsuppi","unit":"570 g","aliases":["ketsuppia","ketchup","heinz"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"0000087157239","url":"https://www.s-kaupat.fi/tuote/heinz-tomaattiketsuppi-570g/0000087157239","cents":309,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"0000087157239","url":"https://www.k-ruoka.fi/kauppa/tuote/heinz-ketchup-570g-0000087157239","cents":315,"date":"2026-12-30"}]},{"id":"6438207011460","name":"rypsiöljy","title":"Keiju rypsiöljy","unit":"1 l","aliases":["öljy","rypsiöljyä","ruokaöljy"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6438207011460","url":"https://www.s-kaupat.fi/tuote/keiju-rypsioljy-1-l/6438207011460","cents":539,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6438207011460","url":"https://www.k-ruoka.fi/kauppa/tuote/keiju-rypsioljy-1l-6438207011460","cents":599,"date":"2026-12-29"}]},{"id":"7311171007013","name":"tonnikala","title":"Abba tonnikalaa vedessä","unit":"200/150 g","aliases":["tonnikalaa","tonnikala vedessä"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7311171007013","url":"https://www.s-kaupat.fi/tuote/abba-msc-tonnikalaa-vedessa-200150g/7311171007013","cents":295,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"7311171007013","url":"https://www.k-ruoka.fi/kauppa/tuote/abba-tonnikala-200150g-vedessa-msc-7311171007013","cents":298,"date":"2026-12-30"}]},{"id":"6407840041172","name":"jauheliha","title":"Atria naudan jauheliha 10 %","unit":"400 g","aliases":["jauhelihaa","naudan jauheliha","naudan jauheliha 10%","jauheliha 10%"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6407840041172","url":"https://www.s-kaupat.fi/tuote/atria-parempi-nauta-jauheliha-10-400g/6407840041172","cents":599,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6407840041172","url":"https://www.k-ruoka.fi/kauppa/tuote/atria-parempi-nauta-jauheliha-10-400g-6407840041172","cents":739,"date":"2026-12-30"}]},{"id":"6409100025335","name":"kana","title":"Kariniemen fileesuikale","unit":"250 g","aliases":["kanaa","kanasuikaleet","broileri","broilerin fileesuikale","kanan fileesuikale"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6409100025335","url":"https://www.k-ruoka.fi/kauppa/tuote/kariniemen-kananp-fil-suikaleet-250g-nat-6409100025335","cents":399,"date":"2026-12-29"}]},{"id":"6409100051051","name":"nakit","title":"HK Aitonakki","unit":"360 g","aliases":["nakkeja","nakki","aitonakki"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6409100051051","url":"https://www.s-kaupat.fi/tuote/hk-aitonakki-perinteinen-360-g/6409100051051","cents":445,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6409100051051","url":"https://www.k-ruoka.fi/kauppa/tuote/hk-aito-nakki-360g-perinteinen-6409100051051","cents":445,"date":"2026-12-29"}]},{"id":"6409100050306","name":"makkara","title":"HK Sininen Lenkki","unit":"580 g","aliases":["makkaraa","lenkkimakkara","hk sininen"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6409100050306","url":"https://www.s-kaupat.fi/tuote/hk-sininen-lenkkir-580-g/6409100050306","cents":299,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6409100050306","url":"https://www.k-ruoka.fi/kauppa/tuote/hk-sininen-lenkki-580g-6409100050306","cents":299,"date":"2026-12-30"}]},{"id":"6409100046286","name":"pekoni","title":"HK Amerikan pekoni","unit":"170 g","aliases":["pekonia","amerikan pekoni"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6409100046286","url":"https://www.s-kaupat.fi/tuote/hk-amerikan-pekonir-170-g/6409100046286","cents":255,"date":"2026-12-28"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6409100046286","url":"https://www.k-ruoka.fi/kauppa/tuote/hk-amerikan-pekoni-170g-6409100046286","cents":255,"date":"2026-12-29"}]},{"id":"4001724039112","name":"pakastepizza","title":"Ristorante Mozzarella","unit":"355 g","aliases":["pizza","pitsa","pakastepitsa"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"4001724039112","url":"https://www.s-kaupat.fi/tuote/dr-oetker-ristorante-mozzarella-pakastepizza-355-g/4001724039112","cents":367,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"4001724039112","url":"https://www.k-ruoka.fi/kauppa/tuote/ristorante-pizza-355g-mozzarella-4001724039112","cents":399,"date":"2026-12-29"}]},{"id":"6430104920302","name":"herne-maissi-paprika","title":"Apetit herne-maissi-paprika","unit":"200 g","aliases":["hernemaissipaprika","pakastevihannekset"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6430104920302","url":"https://www.s-kaupat.fi/tuote/apetit-herne-maissi-paprika-pakaste-200g/6430104920302","cents":99,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6430104920302","url":"https://www.k-ruoka.fi/kauppa/tuote/apetit-herne-maissi-paprika-200g-6430104920302","cents":99,"date":"2026-12-30"}]},{"id":"6411810000977","name":"mustikka","title":"Pakkasmarja mustikka","unit":"200 g","aliases":["mustikoita","mustikat","pakastemustikka"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6411810000977","url":"https://www.s-kaupat.fi/tuote/pakkasmarja-100-suomalainen-mustikka-200g/6411810000977","cents":435,"date":"2026-12-30"}]},{"id":"6408430006007","name":"appelsiinimehu","title":"Valio appelsiinitäysmehu","unit":"1 l","aliases":["appelsiinimehua","mehu","mehua","appelsiinitäysmehu"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430006007","url":"https://www.s-kaupat.fi/tuote/valio-appelsiinitaysmehu-1-l-perinteinen/6408430006007","cents":295,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430006007","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-appelsiinitaysmehu-1l-6408430006007","cents":299,"date":"2026-12-29"}]},{"id":"6416453095014","name":"suklaa","title":"Karl Fazer maitosuklaa","unit":"180 g","aliases":["suklaata","fazerin sininen","suklaalevy","maitosuklaa"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6416453095014","url":"https://www.s-kaupat.fi/tuote/karl-fazer-maitosuklaalevy-180g/6416453095014","cents":375,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6416453095014","url":"https://www.k-ruoka.fi/kauppa/tuote/karl-fazer-suklaalevy-180g-sininen-6416453095014","cents":375,"date":"2026-12-30"}]},{"id":"6410380041663","name":"sipsit","title":"Taffel Chips","unit":"250 g","aliases":["sipsejä","perunalastut"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6410380041663","url":"https://www.s-kaupat.fi/tuote/taffel-chips-classic-suolattu-sipsi-250g/6410380041663","cents":279,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6410380041663","url":"https://www.k-ruoka.fi/kauppa/tuote/taffel-sipsipussi-250g-classic-chips-6410380041663","cents":278,"date":"2026-12-29"}]},{"id":"6408430005000","name":"kinuskijäätelö","title":"Valio Kreisi Kinuski","unit":"480 ml","aliases":["kreisi kinuski"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430005000","url":"https://www.s-kaupat.fi/tuote/valio-jaatelo-kreisi-kinuski-laktoositon-480-ml/6408430005000","cents":599,"date":"2026-12-24"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430005000","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-jaatelo-480-ml-kreisi-kinuski-lakt-6408430005000","cents":599,"date":"2026-12-24"}]},{"id":"6413200330206","name":"vessapaperi","title":"Lotus Soft Embo","unit":"8 rll","aliases":["wc paperi","wc-paperi","vessapaperia","wc-paperia"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6413200330206","url":"https://www.s-kaupat.fi/tuote/lotus-soft-embo-wc-paperi-8-rll/6413200330206","cents":459,"date":"2026-12-30"}]},{"id":"6413200034067","name":"talouspaperi","title":"Lotus Emilia","unit":"4 rll","aliases":["talouspaperia"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6413200034067","url":"https://www.s-kaupat.fi/tuote/lotus-emilia-design-talouspaperi-4-rll/6413200034067","cents":345,"date":"2026-12-30"}]},{"id":"8700216667999","name":"astianpesuaine","title":"Fairy Original","unit":"450 ml","aliases":["fairy","tiskiaine"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"8700216667999","url":"https://www.s-kaupat.fi/tuote/fairy-450ml-original-astianpesuaine/8700216667999","cents":315,"date":"2026-12-28"},{"shop":"k","store":"K-Citymarket Jumbo","ean":"8700216667999","url":"https://www.k-ruoka.fi/kauppa/tuote/fairy-450ml-original-astianpesuaine-8700216667999","cents":315,"date":"2026-12-29"}]},{"id":"2000503600002","name":"banaani","title":"Chiquita banaani","unit":"1 kpl","aliases":["banaania","banaaneja","banaanit","banaanin"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"2000503600002","url":"https://www.s-kaupat.fi/tuote/chiquita-banaani/2000503600002","cents":33,"date":"2026-12-30"}]},{"id":"2000604700007","name":"kurkku","title":"Kurkku, Suomi","unit":"1 kpl","aliases":["kurkkua","kurkut"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"2000604700007","url":"https://www.k-ruoka.fi/kauppa/tuote/kurkku-suomi-kg-2000604700007","cents":140,"date":"2026-12-30"}]},{"id":"2000614400003","name":"tomaatti","title":"Tomaatti, Suomi","unit":"1 kpl","aliases":["tomaattia","tomaatit","tomaatteja"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"2000614400003","url":"https://www.s-kaupat.fi/tuote/tomaatti-suomi/2000614400003","cents":49,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"2000614400003","url":"https://www.k-ruoka.fi/kauppa/tuote/tomaatti-suomi-kg-2000614400003","cents":37,"date":"2026-12-30"}]},{"id":"6410402008896","name":"porkkana","title":"Pirkka pesty porkkana","unit":"1 kg","aliases":["porkkanoita","porkkanat","porkkanaa"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6410402008896","url":"https://www.k-ruoka.fi/kauppa/tuote/pirkka-porkkana-1kg-suomi-1lk-6410402008896","cents":119,"date":"2026-12-29"}]},{"id":"6414894500029","name":"sipulipussi","title":"Kotimaista sipuli","unit":"1 kg","aliases":["sipuli 1kg","sipulit 1kg","sipulipussi 1kg"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6414894500029","url":"https://www.s-kaupat.fi/tuote/kotimaista-sipuli-1kg/6414894500029","cents":149,"date":"2026-12-30"}]},{"id":"2003505600001","name":"omena","title":"Royal Gala -omena","unit":"1 kpl","aliases":["omenat","omenia","omenaa"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"2003505600001","url":"https://www.s-kaupat.fi/tuote/coop-omena-royal-gala/2003505600001","cents":48,"date":"2026-12-30"}]},{"id":"6414894500135","name":"salaatti","title":"Kotimaista jääsalaatti","unit":"100 g","aliases":["salaattia","jääsalaatti"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6414894500135","url":"https://www.s-kaupat.fi/tuote/kotimaista-jaasalaatti-100g-suomi/6414894500135","cents":129,"date":"2026-12-30"}]},{"id":"2000631800008","name":"paprika","title":"Punainen paprika","unit":"1 kpl","aliases":["paprikaa","punainen paprika"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"2000631800008","url":"https://www.s-kaupat.fi/tuote/paprika-punainen/2000631800008","cents":173,"date":"2026-12-30"}]},{"id":"6408430015559","name":"kuohukerma","title":"Valio Luomu laktoositon kuohukerma","unit":"2 dl","aliases":["laktoositon kerma","laktoositon kuohukerma","kerma","kermaa","kuohukermaa"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430015559","url":"https://www.s-kaupat.fi/tuote/valio-luomutm-kuohukerma-laktoositon-2-dl/6408430015559","cents":155,"date":"2026-12-30"}]},{"id":"6430064405000","name":"jäätelö","title":"Pingviini Wanhan Ajan Vanilja","unit":"1 l","aliases":["vaniljajäätelöä","vaniljajäätelö","jäätelöä"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6430064405000","url":"https://www.s-kaupat.fi/tuote/pingviini-wanhan-ajan-vanilja-kermajaatelo-kotipakkaus-1l540g/6430064405000","cents":269,"date":"2026-12-27"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6430064405000","url":"https://www.k-ruoka.fi/kauppa/tuote/pingviini-jaatelo-1l-wanhan-ajan-vanilja-6430064405000","cents":279,"date":"2026-12-29"}]},{"id":"6408430037711","name":"sulatejuusto","title":"Valio Koskenlaskija","unit":"250 g","aliases":["koskenlaskija"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430037711","url":"https://www.s-kaupat.fi/tuote/valio-koskenlaskijar-perinteinen-sulatejuusto-laktoositon-e250-g/6408430037711","cents":339,"date":"2026-12-26"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430037711","url":"https://www.k-ruoka.fi/kauppa/tuote/koskenlaskija-sulatej-250g-perinteinen-6408430037711","cents":339,"date":"2026-12-30"}]},{"id":"5711953182419","name":"salaattijuusto","title":"Apetina salaattijuusto","unit":"410/200 g","aliases":["apetina"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"5711953182419","url":"https://www.s-kaupat.fi/tuote/apetina-original-410200g-salaattijuustokuutiot-suolaliemessa/5711953182419","cents":285,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"5711953182419","url":"https://www.k-ruoka.fi/kauppa/tuote/apetina-original-kuutiot-410g200g-5711953182419","cents":285,"date":"2026-12-29"}]},{"id":"8000430133035","name":"mozzarella","title":"Galbani mozzarella","unit":"125 g","aliases":["mozzarellaa"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"8000430133035","url":"https://www.k-ruoka.fi/kauppa/tuote/galbani-mozzarella-125g-vedessa-8000430133035","cents":209,"date":"2026-12-29"}]},{"id":"6408520009727","name":"kylmäsavulohi","title":"Kalaneuvos kylmäsavukirjolohi","unit":"150 g","aliases":["kylmäsavukirjolohi"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408520009727","url":"https://www.k-ruoka.fi/kauppa/tuote/kalaneuvos-kylmasavkirjolohif-150g-siivu-6408520009727","cents":799,"date":"2026-12-29"}]},{"id":"7622210664181","name":"kaakao","title":"O’boy Original","unit":"450 g","aliases":["oboy","kaakaojauhe"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7622210664181","url":"https://www.s-kaupat.fi/tuote/oboy-original-kaakaojuomajauhe-450g/7622210664181","cents":519,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"7622210664181","url":"https://www.k-ruoka.fi/kauppa/tuote/oboy-original-kaakaojuomajauhe-450g-7622210664181","cents":539,"date":"2026-12-29"}]},{"id":"7311142102006","name":"mysli","title":"Finax Sunt & Gott Original","unit":"1 kg","aliases":["mysliä"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7311142102006","url":"https://www.s-kaupat.fi/tuote/finax-sunt-and-gott-original-aito-mysli-ilman-lisattya-sokeria-1-kg/7311142102006","cents":369,"date":"2026-12-29"}]},{"id":"7340191182530","name":"maapähkinävoi","title":"Coop maapähkinävoi","unit":"350 g","aliases":["maapähkinävoita"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7340191182530","url":"https://www.s-kaupat.fi/tuote/coop-maapahkinavoi-smooth-350-g/7340191182530","cents":239,"date":"2026-12-30"}]},{"id":"6408430026333","name":"maustamaton jogurtti","title":"Valio Luomu luonnonjogurtti","unit":"1 kg","aliases":["luonnonjogurtti","maustamaton jugurtti"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430026333","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-luomu-luonnonjogurtti-1kg-lkton-6408430026333","cents":309,"date":"2026-12-29"}]},{"id":"6411300164653","name":"tumma kahvi","title":"Juhla Mokka Tumma Paahto","unit":"500 g","aliases":["juhla mokka tumma paahto","kahvi tumma"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6411300164653","url":"https://www.s-kaupat.fi/tuote/paulig-juhla-mokka-tumma-paahto-kahvi-suodatinjauhatus-500g/6411300164653","cents":839,"date":"2026-12-30"}]},{"id":"6408430002016","name":"jogurtti 200 g","title":"Valio mansikkajogurtti","unit":"200 g","aliases":["pikkujogurtti","jugurtti pieni","jogurtti pieni","mansikkajogurtti 200 g","jugurtti 200 g"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430002016","url":"https://www.s-kaupat.fi/tuote/valiojogurttir-mansikka-laktoositon-200-g/6408430002016","cents":62,"date":"2026-12-28"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430002016","url":"https://www.k-ruoka.fi/kauppa/tuote/valiojogurtti-200g-mansikka-laktoositon-6408430002016","cents":67,"date":"2026-12-29"}]},{"id":"6414894501217","name":"peruna","title":"Kotimaista yleisperuna","unit":"2 kg","aliases":["perunat","perunoita","perunaa","yleisperuna"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6414894501217","url":"https://www.s-kaupat.fi/tuote/kotimaista-yleisperuna-2-kg/6414894501217","cents":159,"date":"2026-12-30"}]},{"id":"8720608009268","name":"tee","title":"Lipton Yellow Label","unit":"50 pss","aliases":["teetä","musta tee","lipton","teepussit"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"8720608009268","url":"https://www.s-kaupat.fi/tuote/lipton-musta-tee-yellow-label-100g-50p/8720608009268","cents":309,"date":"2026-12-29"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"8720608009268","url":"https://www.k-ruoka.fi/kauppa/tuote/lipton-yellow-label-musta-tee-50ps-8720608009268","cents":315,"date":"2026-12-29"}]},{"id":"6409100061098","name":"kalkkunaleike","title":"HK Ohuen ohut palvikalkkuna","unit":"200 g","aliases":["kalkkunaa","kalkkuna","palvikalkkuna"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6409100061098","url":"https://www.s-kaupat.fi/tuote/hk-ohuen-ohut-palvikalkkuna-200-g/6409100061098","cents":219,"date":"2026-12-26"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6409100061098","url":"https://www.k-ruoka.fi/kauppa/tuote/hk-ohuen-ohut-palvikalkkuna-200g-6409100061098","cents":279,"date":"2026-12-29"}]},{"id":"6408430039432","name":"juusto","title":"Valio Oltermanni","unit":"1 kg","aliases":["oltermanni","juustoa","kermajuusto","valio oltermanni","oltermanni juusto"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430039432","url":"https://www.s-kaupat.fi/tuote/valio-oltermannir-alkuperainen-kermajuusto-e1-kg/6408430039432","cents":672,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"6408430039432","url":"https://www.k-ruoka.fi/kauppa/tuote/valio-oltermanni-kermajuusto-1kg-6408430039432","cents":682,"date":"2026-12-30"}]},{"id":"6411000004310","name":"hammastahna","title":"Pepsodent Xylitol","unit":"75 ml","aliases":["hammastahnaa","pepsodent"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6411000004310","url":"https://www.s-kaupat.fi/tuote/pepsodent-xylitol-hammastahna-fluori-ja-ksylitolipitoinen-75-ml/6411000004310","cents":175,"date":"2026-12-26"}]},{"id":"2000528900002","name":"sitruuna","title":"Sitruuna","unit":"1 kpl","aliases":["sitruunat","sitruunaa"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"2000528900002","url":"https://www.k-ruoka.fi/kauppa/tuote/sitruuna-kg-2000528900002","cents":55,"date":"2026-12-30"}]},{"id":"2000329500005","name":"sipuli","title":"Peltokuivattu sipuli","unit":"1 kpl","aliases":["keltasipuli","irtosipuli","sipulia","sipulit","sipuleita"],"offers":[{"shop":"k","store":"K-Citymarket Iso Omena","ean":"2000329500005","url":"https://www.k-ruoka.fi/kauppa/tuote/sipuli-peltokuivattu-kg-2000329500005","cents":15,"date":"2026-12-29"}]},{"id":"6408430000418","name":"täysmaito","title":"Valio Luomu vanhanajan täysmaito","unit":"1 l","aliases":["täysmaitoa","punainen maito"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6408430000418","url":"https://www.s-kaupat.fi/tuote/valio-luomutm-vanhanajan-taysmaito-1-l/6408430000418","cents":155,"date":"2026-12-30"}]},{"id":"7310130009716","name":"linssit","title":"GoGreen punaiset linssit","unit":"380 g","aliases":["punaiset linssit","linssejä"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7310130009716","url":"https://www.s-kaupat.fi/tuote/gogreen-punaiset-linssit-380g/7310130009716","cents":145,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"7310130009716","url":"https://www.k-ruoka.fi/kauppa/tuote/gogreen-punaiset-linssit-380230g-7310130009716","cents":159,"date":"2026-12-30"}]},{"id":"7310130009822","name":"kikherneet","title":"GoGreen luomukikherneet","unit":"380 g","aliases":["kikherneitä","kikherne"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7310130009822","url":"https://www.s-kaupat.fi/tuote/gogreen-luomu-kikherneet-380g/7310130009822","cents":149,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"7310130009822","url":"https://www.k-ruoka.fi/kauppa/tuote/gogreen-kikherneet-380230g-luomu-7310130009822","cents":169,"date":"2026-12-28"}]},{"id":"6416419130988","name":"tofu","title":"Jalotofu marinoitu","unit":"300 g","aliases":["tofua","jalotofu"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6416419130988","url":"https://www.s-kaupat.fi/tuote/jalotofu-marinoitu-tofu-300g-luomu/6416419130988","cents":345,"date":"2026-12-28"}]},{"id":"8410179100708","name":"oliiviöljy","title":"Borges luomuoliiviöljy","unit":"500 ml","aliases":["oliiviöljy","oliiviöljyä"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"8410179100708","url":"https://www.s-kaupat.fi/tuote/borges-luomu-ekstra-neitsytoliivioljy-500ml/8410179100708","cents":875,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"8410179100708","url":"https://www.k-ruoka.fi/kauppa/tuote/borges-neitsytoliivioljy-500ml-luomu-8410179100708","cents":919,"date":"2026-12-30"}]},{"id":"6438460111686","name":"muusiperuna","title":"Kotimaista muusiperuna","unit":"1 kg","aliases":["muusiperunat","muusiperunoita","peruna 1 kg","perunat 1 kg"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"6438460111686","url":"https://www.s-kaupat.fi/tuote/kotimaista-muusiperuna-1-kg/6438460111686","cents":99,"date":"2026-12-30"}]},{"id":"8720181312380","name":"pyykinpesuaine","title":"Omo Color pyykinpesuaine","unit":"920 ml","aliases":["omo","pyykinpesuneste","pesuaine"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"8720181312380","url":"https://www.s-kaupat.fi/tuote/omo-color-nestemainen-pyykinpesuaine-varillisille-vaatteille-920-ml-23-pesua/8720181312380","cents":539,"date":"2026-12-28"},{"shop":"k","store":"K-Citymarket Jumbo","ean":"8720181312380","url":"https://www.k-ruoka.fi/kauppa/tuote/omo-pyykinpesuneste-920ml-color-8720181312380","cents":579,"date":"2026-12-26"}]},{"id":"7311311004803","name":"kaneli","title":"Santa Maria jauhettu kaneli","unit":"55 g","aliases":["kanelia"],"offers":[{"shop":"s","store":"Prisma Kaari Kannelmäki","ean":"7311311004803","url":"https://www.s-kaupat.fi/tuote/santa-maria-kaneli-jauhettu-55-g/7311311004803","cents":129,"date":"2026-12-30"},{"shop":"k","store":"K-Citymarket Iso Omena","ean":"7311311004803","url":"https://www.k-ruoka.fi/kauppa/tuote/santa-maria-kaneli-jauhettu-55g-7311311004803","cents":135,"date":"2026-12-29"}]}]/*LOPPU*/;
+  const keys = new Map(), productsById = new Map();
+  const suggestions = new Map();
+  const norm = a => a.toLocaleLowerCase("fi").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/(\d)[.,](\d)/g,"$1_$2").replace(/[^a-z0-9_]/g,"");
+  const unitVariants = u => {
+    const m = u.match(/^(\d+) (kg|g|l|ml|dl|kpl|rll|pss)$/);
+    const variants=[u];
+    if (!m) return variants;
+    const [,d,t] = m;
+    if (t==="l") variants.push(d+" litra",d+" litraa",d*1000+" ml");
+    if (t==="kg") variants.push(d*1000+" g",d+" kilo",d+" kiloa");
+    if (t==="g") variants.push(d/1000+" kg");
+    if (t==="dl") variants.push(d*100+" ml",d/10+" l");
+    if (t==="ml") variants.push(d/1000+" l");
+    if (t==="kpl") variants.push(d+" kappaletta");
+    return variants;
+  };
+  for (const product of products) {
+    productsById.set(product.id,product);
+    const labels = [product.name,product.title,...product.aliases];
+    keys.set(product.id,product);
+    for(const key of labels) {
+      keys.set(norm(key),product);
+      for(const size of unitVariants(product.unit)) {
+        keys.set(norm(key+" "+size),product);
+        keys.set(norm(size+" "+key),product);
+      }
+    }
+    suggestions.set(product,labels.map(norm));
+  }
+  const lookup = name => keys.get(norm(name));
+  const search = name => {
+    const q = norm(name), best = lookup(name);
+    if (!q) return products.slice().sort((a,b)=>a.name.localeCompare(b.name,"fi"));
+    return products.filter(p=>p===best || suggestions.get(p).some(x=>x.includes(q)) || p.id.startsWith(q))
+      .sort((a,b)=>a===best?-1:b===best?1:a.name.localeCompare(b.name,"fi"));
+  };
+  const displayDate = iso => iso.split("-").reverse().map(Number).join(".");
+  const ageDays = (date,now) => Math.floor((now-Date.parse(date+"T00:00:00Z"))/86400000);
+  function quote(p,mode="auto",now=Date.now()) {
+    if (!p || mode==="off") return null;
+    let offers=p.offers.filter(o=>mode==="auto"||o.shop===mode);
+    if (!offers.length) return null;
+    // Uutta tietoa ei sekoiteta paljon vanhempaan, vaikka toinen sivu olisi poissa käytöstä.
+    const newest = Math.max(...offers.map(o=>Date.parse(o.date)));
+    offers=offers.filter(o=>ageDays(o.date,newest)<=6);
+    const date=offers.map(o=>o.date).sort()[0];
+    const cents=Math.round(offers.reduce((n,o)=>n+o.cents,0)/offers.length);
+    return {p,offers,date,cents,old:ageDays(date,now)>7};
+  }
+  function estimate(row,mode="auto") {
+    if (row.cents!=null) return row;
+    const auto=quote(lookup(row.name),mode);
+    return auto?{...row,cents:auto.cents,auto}:row;
+  }
+  function apply(fresh) {
+    let count=0;
+    for(const p of fresh) {
+      const current=productsById.get(p?.id);
+      if(!current || !Array.isArray(p.offers))continue;
+      for (const o of p.offers) {
+        const source=current.offers.find(s=>s.shop===o?.shop && s.ean===o?.ean && s.url===o?.url);
+        if (!source || !Number.isInteger(o.cents)||o.cents<=0||o.cents>9999999||
+            !/^\d{4}-\d\d-\d\d$/.test(o.date)||!Number.isFinite(Date.parse(o.date))||
+            o.date<source.date||Date.parse(o.date)>Date.now()+86400000) continue;
+        source.cents=o.cents;source.date=o.date;
+        if(typeof o.store==="string"&&o.store.length<85)source.store=o.store;
+        count++;
+      }
+    }
+    return count;
+  }
+  return {products,lookup,search,quote,estimate,apply,displayDate};
+})();
+
+"use strict";
+
+// Rahamäärät ovat kokonaisia senttejä. Tyhjä hinta pysyy erillään nollahinnasta.
+const Kauppa = (() => {
+  const format = new Intl.NumberFormat("fi-FI", {style:"currency", currency:"EUR"});
+  const euro = cents => format.format(cents / 100);
+  const numberText = cents => cents == null ? "" : (cents / 100).toFixed(2).replace(".", ",");
+  const maxRows = 2500;
+
+  function parsePrice(text) {
+    const raw = String(text).trim();
+    if (raw === "") return null;
+    const value = raw.replace(/\s*€$/, "").trim();
+    if (!/^(?:\d{1,5}(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(value)) {
+      throw new Error("Kirjoita hinta muodossa 1,25 tai jätä hinta tyhjäksi. Suurin hinta on 99 999,99 €.");
+    }
+    const [whole, fraction = ""] = value.split(/[.,]/);
+    return Number(whole) * 100 + Number(fraction.padEnd(2,"0"));
+  }
+
+  function parseQuantity(text) {
+    const value = String(text).trim();
+    if (!/^\d{1,4}$/.test(value) || Number(value) < 1) {
+      throw new Error("Anna määräksi kokonaisluku väliltä 1–9 999.");
+    }
+    return Number(value);
+  }
+
+  function newId() {
+    if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+  }
+
+  // Alkuperäisen ostoslistan riveillä oli vain id, name ja bought.
+  function normalize(rows) {
+    if (!Array.isArray(rows) || rows.length > maxRows) throw new Error("Lista on virheellinen tai liian pitkä.");
+    const seen = new Set();
+    return rows.map(row => {
+      if (!row || typeof row.name !== "string" || !row.name.trim() || row.name.length > 120 ||
+          typeof row.bought !== "boolean" || typeof row.id !== "string" || !row.id ||
+          row.id.length > 128 || seen.has(row.id)) throw new Error("Tarkista tuotteen tiedot.");
+      seen.add(row.id);
+      const qty = row.qty === undefined ? 1 : row.qty;
+      const cents = row.cents === undefined ? null : row.cents;
+      if (!Number.isInteger(qty) || qty < 1 || qty > 9999 ||
+          !(cents === null || (Number.isInteger(cents) && cents >= 0 && cents <= 9999999))) {
+        throw new Error("Tarkista hinta ja määrä.");
+      }
+      return {id:row.id, name:row.name.trim(), bought:row.bought, qty, cents};
+    });
+  }
+
+  function summary(rows) {
+    const s = {total:0, paid:0, left:0, unpriced:0, bought:0};
+    for (const r of rows) {
+      if (r.cents === null) s.unpriced++;
+      if (r.bought) s.bought++;
+      const amount = r.qty * (r.cents ?? 0);
+      s.total += amount;
+      if (r.bought) s.paid += amount;
+      else s.left += amount;
+    }
+    return s;
+  }
+
+  const missingText = n => n === 1 ? "Yhdeltä tuotteelta puuttuu hinta." : n + " tuotteelta puuttuu hinta.";
+  const priceLine = r => r.cents === null ? r.qty + " kpl" : r.qty + " × " + euro(r.cents);
+
+  function shareText(rows) {
+    if (!rows.length) return "";
+    const s = summary(rows);
+    const lines = rows.map(r => (r.bought ? "✓ " : "☐ ") + r.name + (r.auto?" ("+r.auto.p.unit+", arvio)":"") + " · " + priceLine(r) +
+      (r.cents === null ? "" : " = " + euro(r.qty * r.cents)));
+    return ["Ostoslista", "", ...lines, "", (rows.some(r=>r.auto)?"Yhteensä (arvio) ":"Yhteensä ") + euro(s.total),
+      ...(s.unpriced ? [missingText(s.unpriced)] : [])].join("\n");
+  }
+
+  function serialize(rows) {
+    return JSON.stringify({format:"ostoslista", version:2, items:rows}, null, 2);
+  }
+
+  function fromFile(text) {
+    const data = JSON.parse(text.replace(/^\uFEFF/, ""));
+    if (Array.isArray(data)) return normalize(data);
+    if (!data || data.format !== "ostoslista" || data.version !== 2) throw new Error("Tuntematon tiedosto.");
+    return normalize(data.items);
+  }
+
+  // Tuodut rivit eivät korvaa oman listan samannimisiä tuotteita tai hintoja.
+  function merge(old, incoming) {
+    const ids = new Set(old.map(r => r.id));
+    return normalize(old.concat(incoming.filter(r => !ids.has(r.id))));
+  }
+  return {euro, numberText, parsePrice, parseQuantity, newId, normalize, summary, priceLine,
+    missingText, shareText, serialize, fromFile, merge, maxRows};
+})();
+
+if (typeof module !== "undefined" && module.exports) module.exports = {...Kauppa, Hinnat};
+if (typeof document !== "undefined") startApp();
+
+function startApp() {
+  const $ = id => document.getElementById(id);
+  const add = $("add-form"), edit = $("edit-form"), list = $("items");
+  const editor = $("editor"), sharing = $("share-dialog");
+  const filters = [...document.querySelectorAll("[data-filter]")];
+  const storageKey = "ostoslista-items-v2";
+  const oldKey = "ostoslista-items-v1";
+  // Ainoastaan erikseen käynnistetty kotiverkkopalvelin lisää tämän merkinnän.
+  const live = Boolean(document.querySelector('meta[name="kotilista"]'));
+  const token = live ? location.hash.slice(1) : "";
+  let rows = [], filter = "all", lastUndo = null, undoTimer, editing = null;
+  let revision = -1, saving = false, pulling = false, invalidStorage = false;
+  let lastSaved = null;
+
+  // Arvio lasketaan vasta esitettäessä. Hinnan kirjoittaminen itse lukitsee oman hinnan.
+  const finder=$("prices");
+  let mode="auto";
+  try {
+    const pref=localStorage.getItem("ostoslista-hintatapa");
+    if(["auto","s","k","off"].includes(pref)) mode=pref;
+  } catch {}
+  $("price-mode").value=mode;
+  const updater=$("online-service")?.content==="local";
+  const usingFile=location.protocol==="file:";
+  const canLoad=updater || location.protocol==="https:" || location.protocol==="http:";
+  const refreshTimes=new Map(), failures=new Set(), pending=new Set();
+  let activeWorker=false, lastCatalogCheck=0, pickerTarget="add", catalogLoaded=false;
+  const noteText=()=>updater?"Verkkotarkistus hakee hinnat, kun lisäät tunnistetun tuotteen ostettavaksi. Onnistunut haku säilyy vuorokauden.":
+    usingFile?"Tässä tiedostossa on tallennettu hinnasto. Jos haluat tarkistaa hinnat verkosta, käynnistä ostoslista Pythonilla.":
+    "Hintojen päiväykset näkyvät lähteiden vieressä. Uusi hinnasto otetaan käyttöön, kun se on julkaistu.";
+  const estimatedRows=()=>rows.map(r=>Hinnat.estimate(r,mode));
+  const shortSource=o=>o.shop==="s"?"S-kaupat":"K-Ruoka";
+  const productDesc = p=>p.title+" · "+p.unit;
+  const quoteText = q=> (q.old?"Vanha arvio":"Arvio")+" "+Kauppa.euro(q.cents)+" · "+productDesc(q.p);
+  function sources(container,q) {
+    container.replaceChildren();
+    if(!q)return;
+    for (const o of q.offers) {
+      const a=document.createElement("a");
+      a.href=o.url; a.target="_blank";a.rel="noopener noreferrer";a.referrerPolicy="no-referrer";
+      const what=o.store===shortSource(o)?o.store:shortSource(o)+" · "+o.store;
+      a.textContent=what+" · "+Kauppa.euro(o.cents)+" · "+Hinnat.displayDate(o.date);
+      a.title="Avaa tuotesivu uudessa välilehdessä";
+      container.append(a);
+    }
+  }
+  function hint(isEdit) {
+    const name=$(isEdit?"edit-name":"item-input").value.trim();
+    const price=$(isEdit?"edit-price":"price");
+    const box=$(isEdit?"edit-hint":"add-hint");
+    const text=$(isEdit?"edit-hint-text":"add-hint-text");
+    const links=$(isEdit?"edit-sources":"add-sources");
+    const p=Hinnat.lookup(name);
+    const q=Hinnat.quote(p,mode);
+    const own=!!price.value.trim();
+    price.placeholder=q?Kauppa.numberText(q.cents):"0,00";
+    box.hidden=!name||mode==="off";
+    box.classList.toggle("old",!!q?.old && !own);
+    if(!name||mode==="off") { links.replaceChildren();return; }
+    text.textContent=own ? "Käytössä oma hinta."+(q?" "+quoteText(q):"") :
+      q ? quoteText(q)+(failures.has(p.id)?" · Tarkistus epäonnistui":"") :
+      p?"Valitulta kaupalta ei ole hintaa. Voit kirjoittaa oman hinnan.":
+      "Ei täsmällistä osumaa. Valitse hinnastosta tai anna hinta itse.";
+    sources(links,q);
+    if(!q && !own && !isEdit && name.length>1) {
+      for(const found of Hinnat.search(name).slice(0,3)) {
+        const b=document.createElement("button"); b.type="button"; b.className="suggest";
+        b.textContent=found.name+" · "+found.unit;
+        b.onclick=()=>{$("item-input").value=found.name; hint(false); $("item-input").focus();};
+        links.append(b);
+      }
+    }
+  }
+  function priceSummary(view) {
+    const estimates=view.filter(r=>r.auto);
+    $("total-label").textContent=estimates.length?"Yhteensä (arvio)":"Yhteensä";
+    const old=estimates.filter(r=>r.auto.old).length;
+    const dates=estimates.flatMap(r=>r.auto.offers.map(o=>o.date)).sort();
+    const errorCount=estimates.filter(r=>failures.has(r.auto.p.id)).length;
+    const date=dates.length?Hinnat.displayDate(dates[0]):"";
+    const last=dates.length?Hinnat.displayDate(dates[dates.length-1]):"";
+    $("price-detail").hidden=!estimates.length;
+    $("price-detail").textContent=estimates.length?
+      estimates.length+(estimates.length===1?" arviohinta":" arviohintaa")+" · "+date+(date===last?"":" – "+last)+
+      (old?" · Mukana yli viikon vanhoja hintoja.":"")+(errorCount?" · Kaikkia hintoja ei saatu tarkistettua.":""):"";
+    $("price-detail").classList.toggle("old",!!old||!!errorCount);
+    $("price-browse").textContent="Hinnasto ("+Hinnat.products.length+")";
+    $("net-state").textContent=mode==="off"?"Arviot pois käytöstä":activeWorker?"Tarkistetaan hintoja…":
+      updater?"Verkkotarkistus":catalogLoaded?"Verkosta ladattu hinnasto":"Tallennettu hinnasto";
+    $("net-state").title=noteText();
+    $("price-note").textContent=noteText();
+    hint(false);
+    if(editor.open){ hint(true);previewEdit(); }
+  }
+
+  function showCatalog() {
+    const term=$("search-prices").value;
+    const results=Hinnat.search(term);
+    const entries=[];
+    for (const p of results) {
+      const q=Hinnat.quote(p,mode==="off"?"auto":mode);
+      if(!q) continue;
+      const card=$("offer").content.firstElementChild.cloneNode(true);
+      card.querySelector("strong").textContent=p.name;
+      card.querySelector(".sample").textContent=productDesc(p);
+      const btn=card.querySelector("button");
+      btn.textContent=Kauppa.euro(q.cents)+" · Valitse";
+      btn.setAttribute("aria-label","Valitse "+p.name+" "+p.unit+", "+Kauppa.euro(q.cents));
+      btn.onclick=()=>{
+        if (mode==="off") setMode("auto");
+        const isEdit=pickerTarget==="edit";
+        const field=$(isEdit?"edit-name":"item-input");
+        field.value=p.name;
+        finder.close();
+        hint(isEdit);
+        if(isEdit)previewEdit();
+        field.focus();
+      };
+      sources(card.querySelector(".sources"),q);
+      card.querySelector(".age").hidden=!q.old;
+      entries.push(card);
+    }
+    $("catalog-items").replaceChildren(...entries);
+    $("no-hits").hidden=!!entries.length;
+  }
+  function openCatalog(target) {
+    pickerTarget=target;
+    const current=$(target==="edit"?"edit-name":"item-input").value;
+    $("search-prices").value=Hinnat.lookup(current)?current:"";
+    showCatalog();finder.showModal();$("search-prices").focus();
+  }
+  $("price-browse").onclick=()=>openCatalog("add");
+  $("edit-browse").onclick=()=>openCatalog("edit");
+  $("search-prices").oninput=showCatalog;
+  function setMode(value){
+    mode=value;$("price-mode").value=mode;void loadPublished();
+    try{localStorage.setItem("ostoslista-hintatapa",mode);}catch{}
+    render();
+  }
+  $("price-mode").onchange=()=>setMode($("price-mode").value);
+  function repaintPrices(){
+    render();
+    if(finder.open)showCatalog();
+  }
+  // GitHub Pages ja samaan kansioon julkaistu hinnat.json. Lähteiden osoitteet ovat kiinteitä.
+  async function loadPublished() {
+    if(!canLoad||updater||Date.now()-lastCatalogCheck<3600000||mode==="off")return;
+    lastCatalogCheck=Date.now();
+    try {
+      const result=await fetch("./hinnat.json",{cache:"no-cache",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(9000)});
+      if(result.ok && Hinnat.apply(await result.json())){catalogLoaded=true;repaintPrices();}
+    }catch {} // Sisäänrakennettu hinnasto jää käyttöön.
+  }
+  function schedulePrices(){
+    if(!updater || mode==="off")return;
+    for(const row of rows) {
+      if(row.cents!==null || row.bought)continue;
+      const product=Hinnat.lookup(row.name);
+      if(!product || !Hinnat.quote(product,mode))continue;
+      if(Date.now()-(refreshTimes.get(product.id)||0)>=(failures.has(product.id)?900000:86400000))pending.add(product.id);
+    }
+    if(!activeWorker && pending.size) void worker();
+  }
+  async function worker(){
+    activeWorker=true;
+    $("net-state").textContent="Tarkistetaan hintoja…";
+    while(pending.size) {
+      const id=pending.values().next().value;
+      pending.delete(id);
+      if(mode==="off"||!rows.some(r=>r.cents===null&&!r.bought&&Hinnat.lookup(r.name)?.id===id))continue;
+      refreshTimes.set(id,Date.now());
+      try {
+        const reply=await fetch("/hinta/"+id,{headers:{"X-Lista":location.hash.slice(1)},credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(24000)});
+        if(!reply.ok)throw Error();
+        const data=await reply.json();
+        if(data.id!==id||!Hinnat.apply([data])||!data.complete)failures.add(id);
+        else failures.delete(id);
+      }catch{failures.add(id);}
+      repaintPrices();
+    }
+    activeWorker=false; priceSummary(estimatedRows());
+  }
+  if(canLoad){
+    const maybeUpdate=()=>{if(!document.hidden){schedulePrices();void loadPublished();}};
+    document.addEventListener("visibilitychange",maybeUpdate);
+    setInterval(maybeUpdate,900000);
+    void loadPublished();
+  }
+
+  function status(text, notice = "") {
+    $("status").textContent = text;
+    $("status").classList.toggle("warn", !!notice);
+    $("notice").textContent = notice;
+    $("notice").hidden = !notice;
+  }
+
+  function loadLocal() {
+    let source;
+    try {
+      source = localStorage.getItem(storageKey);
+      lastSaved = source;
+      if (source === null) source = localStorage.getItem(oldKey);
+      localStorage.setItem("ostoslista-tallennuskoe-v2", "1");
+      localStorage.removeItem("ostoslista-tallennuskoe-v2");
+      status("Tallentuu automaattisesti");
+    } catch {
+      status("Vain tässä ikkunassa", "Selain estää tallentamisen. Saat listan talteen kohdasta Jaa lista → Tallenna kopio.");
+    }
+    if (source !== null && source !== undefined) {
+      try { rows = Kauppa.normalize(JSON.parse(source)); }
+      catch {
+        invalidStorage = true;
+        status("Vain tässä ikkunassa", "Aiemman listan lukeminen epäonnistui. Säilytämme sen koskemattomana. Tallenna uusi lista tiedostoon.");
+      }
+    }
+  }
+
+  function saveLocal(next) {
+    if (invalidStorage) return true;
+    try {
+      const current = localStorage.getItem(storageKey);
+      if (current !== lastSaved) {
+        rows = Kauppa.normalize(JSON.parse(current ?? "[]"));
+        lastSaved = current;
+        changedElsewhere();
+        return false;
+      }
+      const text = JSON.stringify(next);
+      localStorage.setItem(storageKey, text);
+      lastSaved = text;
+      status("Tallentuu automaattisesti");
+    } catch {
+      status("Vain tässä ikkunassa", "Automaattinen tallennus ei onnistunut. Tallenna kopio ennen ikkunan sulkemista.");
+    }
+    return true;
+  }
+
+  function changedElsewhere() {
+    lastUndo = null;
+    const wasOpen = editor.open;
+    if (wasOpen) editor.close();
+    render();
+    showToast(wasOpen ? "Lista muuttui muualla. Avaa tuote uudelleen." : "Lista päivitettiin toiselta laitteelta tai välilehdeltä.");
+  }
+
+  async function remote(method, items) {
+    const res = await fetch("/lista", {
+      method, cache:"no-store", credentials:"omit", signal:AbortSignal.timeout(6000),
+      headers:{"X-Lista":token,"Content-Type":"application/json"},
+      body:method === "PUT" ? JSON.stringify({version:revision, items}) : undefined
+    });
+    if (!res.ok && res.status !== 409) throw new Error("Yhteys katkesi.");
+    const data = await res.json();
+    if (!Number.isSafeInteger(data.version)) throw new Error("Virheellinen versio.");
+    return {ok:res.ok, version:data.version, items:Kauppa.normalize(data.items)};
+  }
+
+  async function refreshLive() {
+    if (!live || saving || pulling || document.hidden) return;
+    if (!token) {
+      status("Osoite puuttuu", "Avaa koko osoite, joka näkyy yhteisen listan käynnistysikkunassa.");
+      return;
+    }
+    pulling = true;
+    const before = revision;
+    try {
+      const data = await remote("GET");
+      if (saving || before !== revision) return;
+      if (revision !== data.version) {
+        rows = data.items;
+        revision = data.version;
+        if (before >= 0) changedElsewhere();
+        else render();
+      }
+      status("Yhteinen lista");
+    } catch {
+      if (!saving) status("Ei yhteyttä", "Tarkista kotiverkon yhteys ja että yhteinen lista on käynnissä. Yritetään uudelleen.");
+    } finally { pulling = false; }
+  }
+
+  async function update(next, message = "") {
+    if (saving) return false;
+    if (next.length > Kauppa.maxRows) {
+      showToast("Listalla voi olla enintään 2 500 riviä.");
+      return false;
+    }
+    if (live) {
+      if (revision < 0) { showToast("Odota yhteyden muodostumista."); return false; }
+      saving = true;
+      status("Tallennetaan…");
+      try {
+        const data = await remote("PUT", next);
+        revision = data.version;
+        status("Yhteinen lista");
+        if (!data.ok) {
+          rows = data.items;
+          changedElsewhere();
+          showToast("Lista muuttui muualla. Tee viimeinen muutos uudelleen.");
+          return false;
+        }
+        next = data.items;
+      } catch {
+        status("Tarkista yhteys", "Muutosta ei voitu vahvistaa. Tarkista lista yhteyden palattua.");
+        if (editor.open) invalid(edit, null, "Tarkista yhteys ja yritä uudelleen.");
+        return false;
+      } finally { saving = false; }
+    } else if (!saveLocal(next)) return false;
+    const old = rows;
+    rows = next;
+    clearToast();
+    render();
+    if (message) showToast(message, old);
+    return true;
+  }
+
+  function clearToast() {
+    clearTimeout(undoTimer);
+    $("toast").hidden = true;
+    lastUndo = null;
+  }
+
+  function showToast(message, before = null) {
+    clearToast();
+    lastUndo = before;
+    $("toast-text").textContent = message;
+    $("undo").hidden = !before;
+    $("toast").hidden = false;
+    undoTimer = setTimeout(clearToast, before ? 10000 : 4500);
+  }
+  $("undo").onclick = () => { if (lastUndo) update(lastUndo); };
+
+  function drawItem(original) {
+    const r=Hinnat.estimate(original,mode);
+    const el = $("row").content.firstElementChild.cloneNode(true);
+    el.classList.toggle("bought", r.bought);
+    const tick = el.querySelector(".tick"), price = el.querySelector(".subtotal");
+    const details = el.querySelector(".details"), pen = el.querySelector(".edit");
+    const remove = el.querySelector(".remove");
+    el.querySelector(".details-name").textContent = r.name;
+    el.querySelector(".equation").textContent = Kauppa.priceLine(r);
+    const badge=el.querySelector(".estimated");
+    badge.hidden=!r.auto;
+    if(r.auto) {
+      badge.textContent=(r.auto.old?"Vanha arvio":"Arvio")+" · "+productDesc(r.auto.p);
+      badge.classList.toggle("old", r.auto.old);
+    }
+    price.textContent = r.cents === null ? "Lisää hinta" : (r.auto?"≈ ":"")+Kauppa.euro(r.cents * r.qty);
+    price.classList.toggle("no-price", r.cents === null);
+    price.setAttribute("aria-label", r.name + ", " + price.textContent + ". Muokkaa hintaa");
+    tick.setAttribute("aria-pressed", String(r.bought));
+    tick.setAttribute("aria-label", "Merkitse " + r.name + (r.bought ? " ostamattomaksi" : " ostetuksi"));
+    tick.onclick = async () => {
+      const i = [...list.children].indexOf(el);
+      if (await update(rows.map(o => o.id === r.id ? {...o,bought:!o.bought} : o))) {
+        const visible = list.children[Math.min(i,list.children.length - 1)];
+        (visible?.querySelector(".tick") || $("item-input")).focus({preventScroll:true});
+      }
+    };
+    details.title = "Muokkaa tuotetta";
+    pen.setAttribute("aria-label","Muokkaa tuotetta " + r.name);
+    remove.setAttribute("aria-label","Poista " + r.name);
+    details.onclick = () => openEditor(original, "edit-name");
+    pen.onclick = price.onclick = () => openEditor(original, "edit-price");
+    remove.onclick = () => update(rows.filter(o => o.id !== r.id), "Tuote poistettu.");
+    return el;
+  }
+
+  function render() {
+    const view=estimatedRows();
+    const s = Kauppa.summary(view);
+    const n = rows.length, left = n - s.bought;
+    const visible = rows.filter(r => filter === "all" || (filter === "bought") === r.bought);
+    list.replaceChildren(...visible.map(drawItem));
+    $("count").textContent = "(" + visible.length + ")";
+    $("empty").hidden = visible.length > 0;
+    list.hidden = !visible.length;
+    const msg = !n ? ["Lista on vielä tyhjä", "Lisää ensimmäinen tuote yllä olevaan kenttään."] :
+      filter === "active" ? ["Kaikki ostettu!", "Kaikki listan tuotteet ovat korissa."] :
+      ["Ei vielä ostettuja tuotteita", "Merkitse tuote ostetuksi napauttamalla ruutua."];
+    $("empty-title").textContent = msg[0];
+    $("empty-copy").textContent = msg[1];
+    for (const btn of filters) btn.setAttribute("aria-pressed", String(filter === btn.dataset.filter));
+    $("progress").textContent = n ? (left ? left + (left === 1 ? " tuote" : " tuotetta") + " jäljellä" : "Kaikki ostettu") : "";
+    $("clear-bought").disabled = s.bought === 0;
+    $("total").textContent = Kauppa.euro(s.total);
+    $("remaining").textContent = Kauppa.euro(s.left);
+    $("purchased").textContent = Kauppa.euro(s.paid);
+    $("missing").hidden = s.unpriced === 0;
+    $("missing").textContent = s.unpriced ? Kauppa.missingText(s.unpriced) + " Summa sisältää vain hinnoitellut tuotteet." : "";
+    priceSummary(view);
+    schedulePrices();
+    if (sharing.open) preview();
+  }
+
+  function invalid(form, field, message) {
+    const hint = form.querySelector(".error");
+    hint.textContent = message;
+    hint.hidden = false;
+    if (field) { field.setAttribute("aria-invalid","true"); field.focus(); }
+    return null;
+  }
+
+  function clearError(form) {
+    form.querySelector(".error").hidden = true;
+    form.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+  }
+
+  function values(form) {
+    clearError(form);
+    const field = form.querySelector(".product input"), amount = form.querySelector(".amount input");
+    const price = form.querySelector(".price input");
+    const name = field.value.trim();
+    if (!name || name.length > 120) return invalid(form,field,"Kirjoita tuotteen nimi.");
+    let qty, cents;
+    try { qty = Kauppa.parseQuantity(amount.value); } catch (e) { return invalid(form,amount,e.message); }
+    try { cents = Kauppa.parsePrice(price.value); } catch (e) { return invalid(form,price,e.message); }
+    return {name,qty,cents};
+  }
+  function previewEdit() {
+    try {
+      const cents = Kauppa.parsePrice($("edit-price").value) ?? Hinnat.quote(Hinnat.lookup($("edit-name").value),mode)?.cents ?? null;
+      const qty = Kauppa.parseQuantity($("edit-quantity").value);
+      $("edit-total").textContent = cents === null ? "Ei hintaa" : Kauppa.euro(qty * cents);
+    } catch { $("edit-total").textContent = "–"; }
+  }
+
+  for (const form of [add,edit]) {
+    form.oninput = () => { clearError(form); hint(form === edit); if (form === edit) previewEdit(); };
+    const field = form.querySelector(".amount input");
+    for (const step of form.querySelectorAll("[data-step]")) {
+      step.onclick = () => {
+        let q = 1;
+        try { q = Kauppa.parseQuantity(field.value); } catch {}
+        field.value = Math.max(1,Math.min(9999, q + Number(step.dataset.step)));
+        field.dispatchEvent(new Event("input",{bubbles:true}));
+      };
+    }
+  }
+  add.onsubmit = async ev => {
+    ev.preventDefault();
+    const data = values(add);
+    if (!data || saving) return;
+    const after = {...data, id:Kauppa.newId(), bought:false};
+    if (await update([...rows,after])) {
+      add.reset(); hint(false);
+      if (filter === "bought") { filter = "all"; render(); }
+      $("item-input").focus({preventScroll:true});
+    }
+  };
+  function openEditor(r, focus) {
+    clearError(edit);
+    editing = r.id;
+    $("edit-name").value = r.name;
+    $("edit-quantity").value = r.qty;
+    $("edit-price").value = Kauppa.numberText(r.cents);
+    previewEdit();
+    hint(true);
+    editor.showModal();
+    $(focus).focus();
+    $(focus).select();
+  }
+  edit.onsubmit = async ev => {
+    ev.preventDefault();
+    const data = values(edit);
+    if (!data || saving) return;
+    if (!rows.some(r => r.id === editing)) { editor.close(); return; }
+    if (await update(rows.map(r => r.id === editing ? {...r,...data} : r))) {
+      editor.close();
+      const i = rows.filter(r => filter === "all" || (filter === "bought") === r.bought).findIndex(r => r.id === editing);
+      list.children[i]?.querySelector(".edit").focus({preventScroll:true});
+    }
+  };
+  for (const btn of document.querySelectorAll("[data-close]")) btn.onclick = () => btn.closest("dialog").close();
+  for (const btn of filters) btn.onclick = () => { filter = btn.dataset.filter; render(); };
+  $("clear-bought").onclick = () => update(rows.filter(r => !r.bought),"Ostetut tuotteet poistettu.");
+
+  function logShare(text) {
+    $("share-log").textContent = text;
+    $("share-log").hidden = !text;
+  }
+  function preview() {
+    const chosen=estimatedRows().filter(r=>!$("only-active").checked||!r.bought);
+    const content = Kauppa.shareText(chosen);
+    $("message").value = content || "Ei jaettavia tuotteita.";
+    $("copy").disabled = $("native").disabled = !content;
+    $("export").disabled = !rows.length;
+    logShare("");
+  }
+  $("sharing").onclick = () => {
+    $("only-active").checked = false;
+    $("native").hidden = !navigator.share;
+    $("live-tools").hidden = !live || revision === -1;
+    if (live) $("live-url").value = location.href;
+    preview();
+    sharing.showModal();
+  };
+  $("only-active").onchange = preview;
+  async function copy(box) {
+    try {
+      await navigator.clipboard.writeText(box.value);
+      logShare("Kopioitu. Voit liittää tekstin viestiin.");
+    } catch {
+      box.focus(); box.select();
+      let success = false;
+      try { success = document.execCommand("copy"); } catch {}
+      logShare(success ? "Kopioitu." : "Teksti valittiin. Kopioi se painamalla Ctrl + C tai valitsemalla Kopioi.");
+    }
+  }
+  $("copy").onclick = () => copy($("message"));
+  $("copy-url").onclick = () => copy($("live-url"));
+  $("native").onclick = async () => {
+    try { await navigator.share({text:$("message").value}); }
+    catch (e) { if (e.name !== "AbortError") logShare("Käytä Kopioi viesti -painiketta."); }
+  };
+  $("export").onclick = () => {
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([Kauppa.serialize(rows)],{type:"application/json"}));
+    link.href = url;
+    link.download = "ostoslista-" + new Date().toISOString().slice(0,10) + ".json";
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    logShare("Lista tallennetaan JSON-tiedostona. Voit tuoda sen toisella laitteella.");
+  };
+  $("import").onclick = () => $("file").click();
+  $("file").onchange = async () => {
+    const file = $("file").files[0];
+    if (!file) return;
+    $("file").value = "";
+    try {
+      if (file.size > 4000000) throw new Error();
+      const incoming = Kauppa.fromFile(await file.text());
+      const next = Kauppa.merge(rows,incoming);
+      const diff = next.length - rows.length;
+      if (diff === 0) { logShare("Ei uusia tuotteita. Oma lista säilyi ennallaan."); return; }
+      if (await update(next, diff + (diff === 1 ? " rivi lisätty." : " riviä lisätty."))) {
+        filter = "all"; render(); sharing.close();
+      } else logShare("Tuonti ei onnistunut. Tarkista yhteys ja yritä uudelleen.");
+    } catch {
+      logShare("Tiedostoa ei voitu tuoda. Valitse ostoslistan JSON-kopio. Oma listasi säilyi ennallaan.");
+    }
+  };
+
+  if (live) {
+    status("Yhdistetään…");
+    refreshLive();
+    setInterval(refreshLive,2200);
+    document.addEventListener("visibilitychange",refreshLive);
+  } else {
+    loadLocal();
+    window.addEventListener("storage",ev => {
+      if (ev.key !== storageKey || ev.newValue === lastSaved || invalidStorage) return;
+      try {
+        rows = Kauppa.normalize(JSON.parse(ev.newValue ?? "[]"));
+        lastSaved = ev.newValue;
+        changedElsewhere();
+      } catch { status("Tarkista lista","Toisen välilehden muutoksia ei voitu ladata."); }
+    });
+  }
+  render();
+  $("start-note").hidden = true;
+}
+
+</script>
+</body>
+</html>
