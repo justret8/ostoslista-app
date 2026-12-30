@@ -696,6 +696,25 @@ const Kauppa = (() => {
     });
   }
 
+  // Nimen pitää täsmätä. Hinnaston hakusanat voivat tarkoittaa eri tuotteita.
+  const itemKey = name => name.normalize("NFC").trim().toLocaleLowerCase("fi").replace(/\s+/g, " ");
+  function addProduct(rows, data) {
+    const key = itemKey(data.name);
+    const matches = rows.filter(r => !r.bought && itemKey(r.name) === key);
+    // Tyhjä hintakenttä säilyttää aiemman oman hinnan. Eri hintoja ei yhdistetä.
+    const first = matches.find(r => r.cents === data.cents) ?? (data.cents === null ? matches[0] : null);
+    if (!first) return {next: [...rows, {...data, id:newId(), bought:false}]};
+
+    // Vanhoilla listoilla sama tuote voi olla usealla rivillä.
+    const same = new Set(matches.filter(r => r.cents === first.cents));
+    let qty = data.qty;
+    for (const r of same) qty += r.qty;
+    if (qty > 9999) return {error:"Tuotteen yhteismäärä voi olla enintään 9 999 kpl."};
+    const next = rows.filter(r => r === first || !same.has(r));
+    next[next.indexOf(first)] = {...first, qty};
+    return {next, qty};
+  }
+
   function summary(rows) {
     const s = {total:0, paid:0, left:0, unpriced:0, bought:0};
     for (const r of rows) {
@@ -750,7 +769,7 @@ const Kauppa = (() => {
     return normalize(old.concat(incoming.filter(r => !ids.has(r.id))));
   }
   return {euro, numberText, parsePrice, parseQuantity, newId, normalize, summary, priceLine,
-    missingText, shareText, serialize, fromFile, merge, maxRows, inShoppingOrder};
+    missingText, shareText, serialize, fromFile, merge, maxRows, inShoppingOrder, addProduct};
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = {...Kauppa, Hinnat};
@@ -1205,8 +1224,9 @@ function startApp() {
     ev.preventDefault();
     const data = values(add);
     if (!data || saving) return;
-    const after = {...data, id:Kauppa.newId(), bought:false};
-    if (await update([...rows,after])) {
+    const {next, qty, error} = Kauppa.addProduct(rows, data);
+    if (error) return invalid(add, $("quantity"), error);
+    if (await update(next, qty ? "Määrä päivitetty. Nyt " + qty + " kpl." : "")) {
       add.reset(); hint(false);
       if (filter === "bought") { filter = "all"; render(); }
       $("item-input").focus({preventScroll:true});

@@ -1,0 +1,84 @@
+// Suorita projektin hakemistossa komennolla node --test
+const {test} = require("node:test");
+const assert = require("node:assert/strict");
+const {readFileSync} = require("node:fs");
+const {join} = require("node:path");
+
+const html = readFileSync(join(__dirname, "..", "Ostoslista.html"), "utf8");
+const mod = {exports:{}};
+new Function("module", html.split("<script>")[1].split("</script>")[0])(mod);
+const {normalize, inShoppingOrder, addProduct, shareText, summary, Hinnat} = mod.exports;
+
+const rowsFor = names => normalize(names.map((name, i) => ({
+  id: String(i), name, qty: i + 1, cents: i * 10, bought: i === 1
+})));
+const namesOf = rows => rows.map(row => row.name);
+
+test("Saman osaston tuotteet pysyvät peräkkäin myös suodatettaessa", () => {
+  const rows = rowsFor(["Muistilappu", "Maitoa", "Pekoni", "Banaanit", "Juusto", "Jauheliha", "Omena", "Jäätelö"]);
+  const before = JSON.stringify(rows);
+  const ordered = inShoppingOrder(rows);
+  assert.deepEqual(namesOf(ordered), ["Banaanit", "Omena", "Pekoni", "Jauheliha", "Maitoa", "Juusto", "Jäätelö", "Muistilappu"]);
+  assert.deepEqual(inShoppingOrder(rows.filter(r => !r.bought)), ordered.filter(r => !r.bought));
+  assert.deepEqual(summary(ordered), summary(rows));
+  assert.equal(JSON.stringify(rows), before);
+  assert.deepEqual(inShoppingOrder([]), []);
+});
+
+test("Jaettava viesti seuraa listan järjestystä ilman väliotsikoita", () => {
+  const rows = rowsFor(["JUUSTO", "tomaatti", "kana", "Valio kevytmaito 1 l"]);
+  const lines = shareText(rows).split("\n");
+  assert.deepEqual(lines.slice(0, 7), [
+    "Ostoslista", "", "- tomaatti (2 kpl, ostettu)", "- kana (3 kpl)", "- JUUSTO", "- Valio kevytmaito 1 l (4 kpl)", ""
+  ]);
+});
+
+test("Hinnaston tuotteet ja niiden rinnakkaisnimet tulevat ennen tuntemattomia", () => {
+  for (const p of Hinnat.products) {
+    const rows = rowsFor(["Erikoistoive", p.name, p.id, p.title, ...p.aliases]);
+    assert.equal(inShoppingOrder(rows).at(-1), rows[0], p.name);
+  }
+});
+
+const add = (rows, name, qty = 1, cents = null) => addProduct(rows, {name, qty, cents}).next;
+
+test("Kolme maitoa ja myöhemmin yksi lisää kasvattavat saman rivin määrän neljään", () => {
+  for (const start of [add([], "Maito", 3), add(add(add([], "Maito"), "maito"), "MAITO")]) {
+    const rows = add(add(start, "Tomaatti"), "Juusto");
+    const result = add(rows, "maito");
+    assert.deepEqual(result, [{...rows[0], qty:4}, rows[1], rows[2]]);
+    assert.equal(rows[0].qty, 3);
+    assert.deepEqual(namesOf(inShoppingOrder(result)), ["Tomaatti", "Maito", "Juusto"]);
+    assert.equal(shareText(result), "Ostoslista\n\n- Tomaatti\n- Maito (4 kpl)\n- Juusto");
+  }
+});
+
+test("Sama nimi yhdistyy kirjainkoosta ja välilyönneistä riippumatta, eri laatu ja koko säilyvät", () => {
+  let rows = add([], "Kevytmaito 1 l");
+  rows = add(rows, "KEVYTMAITO   1 l", 2);
+  rows = add(rows, "Kevytmaito 2 l");
+  rows = add(rows, "Täysmaito 1 l");
+  assert.deepEqual(rows.map(r => r.qty), [3, 1, 1]);
+});
+
+test("Aiemmin ostetut ja eri yksikköhinnat pysyvät erillään", () => {
+  const purchased = {...add([], "Maito", 2, 150)[0], bought:true};
+  let rows = add([purchased], "Maito", 1, 150);
+  rows = add(rows, "Maito", 2);
+  rows = add(rows, "Maito", 1, 120);
+  rows = add(rows, "Maito", 1, 120);
+  assert.deepEqual(rows.map(r => [r.qty, r.cents, r.bought]), [[2,150,true], [3,150,false], [2,120,false]]);
+  assert.deepEqual(summary(rows), {total:990, paid:300, left:690, bought:1, unpriced:0});
+});
+
+test("Vanhan listan samanhintaiset rivit yhdistyvät uutta tuotetta lisättäessä", () => {
+  const old = normalize(["Maito", "Kurkku", "maito", "MAITO"].map((name, i) => ({id:String(i), name, bought:false})));
+  assert.deepEqual(add(old, "Maito"), [{...old[0], qty:4}, old[1]]);
+  assert.equal(old.length, 4);
+});
+
+test("Yhteismäärä ei ylitä rivin rajaa", () => {
+  const rows = add([], "Maito", 9999);
+  assert.ok(addProduct(rows, {name:"Maito", qty:1, cents:null}).error);
+  assert.equal(rows[0].qty, 9999);
+});
