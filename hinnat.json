@@ -2022,5 +2022,299 @@
         "date": "2026-12-29"
       }
     ]
+  },
+  {
+    "id": "6414300104292",
+    "name": "leivinpaperi",
+    "title": "SAGA leivinpaperi 38 cm",
+    "unit": "10 m",
+    "aliases": [
+      "leivinpaperia",
+      "leivinpaperirulla",
+      "leivinpaperit",
+      "leivinpaperirullat",
+      "saga leivinpaperi"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6414300104292",
+        "url": "https://www.s-kaupat.fi/tuote/saga-leivinpaperi-38-cm-x-10-m/6414300104292",
+        "cents": 179,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Jumbo",
+        "ean": "6414300104292",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/saga-leivinpaperi-38cm-x-10m-6414300104292",
+        "cents": 189,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "4006508200450",
+    "name": "suodatinpussit",
+    "title": "Melitta valkoinen suodatinpaperi 1x4",
+    "unit": "80 kpl",
+    "aliases": [
+      "suodatinpussi",
+      "suodatinpusseja",
+      "suodatinpaperi",
+      "suodatinpaperit",
+      "kahvinsuodatinpussit",
+      "kahvisuodattimet",
+      "suodatinpussi 1x4",
+      "suodatinpussit 1x4",
+      "suodatinpusseja 1x4",
+      "suodatinpaperi 1x4"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "4006508200450",
+        "url": "https://www.s-kaupat.fi/tuote/melitta-1x480-valkoinen-suodatinpaperi/4006508200450",
+        "cents": 285,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "4006508200450",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/melitta-suodatinpaperi-1x480-valkea-4006508200450",
+        "cents": 365,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "7340191170537",
+    "name": "roskapussit",
+    "title": "Coop musta roskapussi 30 l",
+    "unit": "25 kpl",
+    "aliases": [
+      "roskapussi",
+      "roskapusseja",
+      "roskapusseja 30 l",
+      "roskapussit 30 l",
+      "roskapussi 30 l",
+      "jätepussi",
+      "jätepussit",
+      "jätepusseja",
+      "roskapussirulla",
+      "roskispussit"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7340191170537",
+        "url": "https://www.s-kaupat.fi/tuote/coop-roskapussi-30l-musta-25kpl/7340191170537",
+        "cents": 209,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6418400067143",
+    "name": "alumiinifolio",
+    "title": "Fredman vahva kotifolio 40 cm",
+    "unit": "6 m",
+    "aliases": [
+      "folio",
+      "foliota",
+      "alumiinifoliota",
+      "foliorulla",
+      "kotifolio",
+      "vahva folio",
+      "tinapaperi"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6418400067143",
+        "url": "https://www.s-kaupat.fi/tuote/fredman-vahva-folio-40cmx6m/6418400067143",
+        "cents": 335,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Jumbo",
+        "ean": "6418400067143",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/fredman-vahva-kotifolio-40cm-x-6m-6418400067143",
+        "cents": 389,
+        "date": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "6418400073236",
+    "name": "pakastepussit",
+    "title": "Fredman Plus pakastuspussi 2 l",
+    "unit": "40 kpl",
+    "aliases": [
+      "pakastepussi",
+      "pakastepusseja",
+      "pakastuspussit",
+      "pakastuspussi",
+      "pakastuspusseja",
+      "pakastepussit 2 l",
+      "pakastuspussit 2 l",
+      "pakastepussi 2 l",
+      "pakastuspussi 2 l"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6418400073236",
+        "url": "https://www.s-kaupat.fi/tuote/fredman-pakastuspussi-plus-2l-40-kpl/6418400073236",
+        "cents": 219,
+        "date": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "6414300073598",
+    "name": "tuorekelmu",
+    "title": "SAGA tuorekelmu 29 cm",
+    "unit": "60 m",
+    "aliases": [
+      "tuorekelmua",
+      "kelmu",
+      "kelmua",
+      "muovikelmu",
+      "elintarvikekelmu",
+      "tuorekelmurulla",
+      "saga tuorekelmu"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6414300073598",
+        "url": "https://www.s-kaupat.fi/tuote/saga-tuorekelmu-29-cm-x-60-m/6414300073598",
+        "cents": 329,
+        "date": "2026-12-30"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Jumbo",
+        "ean": "6414300073598",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/saga-tuorekelmu-29cm-x-60m-6414300073598",
+        "cents": 379,
+        "date": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "6423800395031",
+    "name": "tiskiharja",
+    "title": "SINI Eko tiskiharja",
+    "unit": "1 kpl",
+    "aliases": [
+      "tiskiharjoja",
+      "tiskiharjat",
+      "astianpesuharja",
+      "astianpesuharjat",
+      "astiaharja",
+      "tiskiharjaa",
+      "sini tiskiharja"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6423800395031",
+        "url": "https://www.s-kaupat.fi/tuote/sini-eko-tiskiharja/6423800395031",
+        "cents": 199,
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "6423800037467",
+    "name": "siivousliinat",
+    "title": "SINI Pikasiivousliina",
+    "unit": "20 kpl",
+    "aliases": [
+      "siivousliina",
+      "siivousliinoja",
+      "pikasiivousliina",
+      "pikasiivousliinat",
+      "pikasiivousliinoja",
+      "sini siivousliinat"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6423800037467",
+        "url": "https://www.s-kaupat.fi/tuote/sini-pikasiivousliina-20-kpl/6423800037467",
+        "cents": 365,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "7340191163775",
+    "name": "kertakäyttömukit",
+    "title": "Coop kartonkikuppi 24 cl",
+    "unit": "20 kpl",
+    "aliases": [
+      "kertakäyttömuki",
+      "kertakäyttömukeja",
+      "kertakäyttökupit",
+      "kertakäyttökuppi",
+      "pahvimukit",
+      "pahvimuki",
+      "pahvimukeja",
+      "pahvikupit",
+      "kartonkimukit",
+      "kartonkikuppi",
+      "kartonkikupit",
+      "kertakäyttöastiat mukit"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7340191163775",
+        "url": "https://www.s-kaupat.fi/tuote/coop-kartonkikuppi-24-cl-20-kpl/7340191163775",
+        "cents": 279,
+        "date": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "7340191163768",
+    "name": "kertakäyttölautaset",
+    "title": "Coop kartonkilautanen 23 cm",
+    "unit": "20 kpl",
+    "aliases": [
+      "kertakäyttölautanen",
+      "kertakäyttölautasia",
+      "pahvilautanen",
+      "pahvilautaset",
+      "pahvilautasia",
+      "kartonkilautanen",
+      "kartonkilautaset",
+      "paperilautaset",
+      "kertakäyttöastiat lautaset"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7340191163768",
+        "url": "https://www.s-kaupat.fi/tuote/coop-23cm-kartonkilautanen-iso-20kpl/7340191163768",
+        "cents": 119,
+        "date": "2026-12-28"
+      }
+    ]
   }
 ]
