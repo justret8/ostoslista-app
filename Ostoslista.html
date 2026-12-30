@@ -144,11 +144,19 @@ h3 { font-size: 1rem; font-weight: 650 }
 .parts p { flex-wrap: wrap; gap: 3px; font-size: .92rem }
 .parts strong { overflow-wrap: anywhere; font-weight: 650 }
 #missing { grid-column: 1 / -1; padding-top: 9px; border-top: 1px solid #ccddcb; color: #664f23 }
-footer { margin-top: 17px; gap: 6px }
+footer { margin-top: 17px; gap: 8px; flex-wrap: wrap }
 #progress { font-size: .86rem; color: var(--muted) }
 .quiet, #clear-bought { min-height: 42px; padding: 8px 12px; color: var(--green); font-size: .875rem }
 .quiet { border: 1px solid #cfddce; background: #fffefa }
-#clear-bought { color: var(--muted); margin-right: -6px; padding: 8px 6px }
+#clear-bought { color: var(--muted); padding: 8px 6px }
+#clear-all { color: var(--red); border-color: #e6cdc5; min-height: 44px }
+#clear-all:enabled:hover { background: #faede7 }
+#clear-dialog .actions { margin-top: 20px }
+#confirm-clear { background: var(--red); color: white }
+#confirm-clear:hover { background: #7d3026 }
+@media (max-width: 640px) {
+  #clear-all { flex-basis: 100% }
+}
 dialog {
   width: min(445px, calc(100% - 24px)); max-width: 100%; max-height: 90vh; max-height: 90dvh;
   overflow-y: auto; padding: 24px; border: 0; border-radius: 23px; color: var(--ink);
@@ -384,6 +392,7 @@ textarea { min-height: 95px; resize: vertical; padding: 11px; margin-bottom: 12p
           <button id="sharing" class="quiet"><svg><use href="#share"/></svg>Jaa lista</button>
           <span id="progress"></span>
           <button id="clear-bought" disabled><svg><use href="#trash"/></svg>Poista ostetut</button>
+          <button type="button" class="quiet" id="clear-all" aria-haspopup="dialog" disabled>Tyhjennä ostoslista</button>
         </footer>
       </div>
     </section>
@@ -398,6 +407,16 @@ textarea { min-height: 95px; resize: vertical; padding: 11px; margin-bottom: 12p
       <button type="button" class="icon remove" title="Poista"><svg><use href="#trash"/></svg></button>
     </li>
   </template>
+  <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description">
+    <div class="dlg-head">
+      <h2 id="clear-title">Tyhjennetäänkö ostoslista?</h2>
+    </div>
+    <p id="clear-description"></p>
+    <div class="actions">
+      <button type="button" class="quiet" data-close autofocus>Peruuta</button>
+      <button type="button" id="confirm-clear">Tyhjennä lista</button>
+    </div>
+  </dialog>
   <dialog id="editor" aria-labelledby="edit-title">
     <div class="dlg-head">
       <h2 id="edit-title">Muokkaa tuotetta</h2>
@@ -628,10 +647,22 @@ const Kauppa = (() => {
   function shareText(rows) {
     if (!rows.length) return "";
     const s = summary(rows);
-    const lines = rows.map(r => (r.bought ? "✓ " : "☐ ") + r.name + (r.auto?" ("+r.auto.p.unit+", arvio)":"") + " · " + priceLine(r) +
-      (r.cents === null ? "" : " = " + euro(r.qty * r.cents)));
-    return ["Ostoslista", "", ...lines, "", (rows.some(r=>r.auto)?"Yhteensä (arvio) ":"Yhteensä ") + euro(s.total),
-      ...(s.unpriced ? [missingText(s.unpriced)] : [])].join("\n");
+    const lines = ["Ostoslista", ""];
+    for (const r of rows) {
+      const size = r.auto?.p.unit;
+      const showSize = size && size !== "1 kpl" &&
+        !r.name.toLowerCase().replace(/\s/g,"").includes(size.toLowerCase().replace(/\s/g,""));
+      const amount = showSize ? (r.qty > 1 ? r.qty + " × " : "") + size
+        : r.qty > 1 ? r.qty + " kpl" : "";
+      const details = [amount, r.bought ? "ostettu" : ""].filter(Boolean).join(", ");
+      lines.push("- " + r.name + (details ? " (" + details + ")" : ""));
+    }
+    if (s.unpriced < rows.length) {
+      const label = rows.some(r => r.auto) ? "Arvio" : "Yhteensä";
+      const scope = s.unpriced ? " (" + (rows.length - s.unpriced) + "/" + rows.length + " tuotetta)" : "";
+      lines.push("", label + scope + " " + euro(s.total));
+    }
+    return lines.join("\n");
   }
 
   function serialize(rows) {
@@ -661,6 +692,7 @@ function startApp() {
   const $ = id => document.getElementById(id);
   const add = $("add-form"), edit = $("edit-form"), list = $("items");
   const editor = $("editor"), sharing = $("share-dialog");
+  const clearDialog = $("clear-dialog");
   const filters = [...document.querySelectorAll("[data-filter]")];
   const storageKey = "ostoslista-items-v2";
   const oldKey = "ostoslista-items-v1";
@@ -896,6 +928,7 @@ function startApp() {
 
   function changedElsewhere() {
     lastUndo = null;
+    if (clearDialog.open) clearDialog.close();
     const wasOpen = editor.open;
     if (wasOpen) editor.close();
     render();
@@ -1041,6 +1074,7 @@ function startApp() {
     for (const btn of filters) btn.setAttribute("aria-pressed", String(filter === btn.dataset.filter));
     $("progress").textContent = n ? (left ? left + (left === 1 ? " tuote" : " tuotetta") + " jäljellä" : "Kaikki ostettu") : "";
     $("clear-bought").disabled = s.bought === 0;
+    $("clear-all").disabled = n === 0;
     $("total").textContent = Kauppa.euro(s.total);
     $("remaining").textContent = Kauppa.euro(s.left);
     $("purchased").textContent = Kauppa.euro(s.paid);
@@ -1132,6 +1166,21 @@ function startApp() {
   for (const btn of document.querySelectorAll("[data-close]")) btn.onclick = () => btn.closest("dialog").close();
   for (const btn of filters) btn.onclick = () => { filter = btn.dataset.filter; render(); };
   $("clear-bought").onclick = () => update(rows.filter(r => !r.bought),"Ostetut tuotteet poistettu.");
+  $("clear-all").onclick = () => {
+    if (saving || !rows.length) return;
+    $("clear-description").textContent = rows.length === 1
+      ? "Listan ainoa tuote poistetaan."
+      : "Listan kaikki " + rows.length + " tuotetta poistetaan, myös ostetuiksi merkityt.";
+    clearDialog.showModal();
+  };
+  $("confirm-clear").onclick = async () => {
+    if (!clearDialog.open || saving || !rows.length) return;
+    clearDialog.close();
+    if (await update([], "Ostoslista tyhjennetty.")) {
+      if (filter !== "all") { filter = "all"; render(); }
+      $("undo").focus({preventScroll:true});
+    }
+  };
 
   function logShare(text) {
     $("share-log").textContent = text;
