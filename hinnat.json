@@ -2631,5 +2631,314 @@
         "date": "2026-12-28"
       }
     ]
+  },
+  {
+    "id": "6409620012372",
+    "name": "naudan jauheliha 700 g",
+    "title": "Snellman Kunnon naudan jauheliha 10 %",
+    "unit": "700 g",
+    "aliases": [
+      "jauheliha 700 g",
+      "jauhelihaa 700 g",
+      "naudan jauhelihaa 700 g",
+      "naudan jauheliha 10 % 700 g",
+      "jauheliha 10 % 700 g",
+      "iso jauhelihapaketti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6409620012372",
+        "url": "https://www.s-kaupat.fi/tuote/snellman-kunnon-naudan-jauheliha-10-700g/6409620012372",
+        "cents": 1155,
+        "date": "2026-12-31"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6409620012372",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/snellman-naudan-jauheliha-700g-10-6409620012372",
+        "cents": 1329,
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "6414893501003",
+    "name": "kanasuikaleet 700 g",
+    "title": "Kotimaista miedosti suolattu kanan fileesuikale",
+    "unit": "700 g",
+    "aliases": [
+      "kanasuikale",
+      "kanasuikaleita",
+      "kana 700 g",
+      "kanaa 700 g",
+      "kanan fileesuikale 700 g",
+      "broilerin fileesuikale 700 g",
+      "broilerisuikaleet 700 g",
+      "broileri 700 g",
+      "iso paketti kanaa",
+      "iso kanapaketti",
+      "iso kanasuikalepaketti"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6414893501003",
+        "url": "https://www.s-kaupat.fi/tuote/kotimaista-kanan-fileesuikale-miedosti-suolattu-700-g/6414893501003",
+        "cents": 695,
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "7340191174719",
+    "name": "fetajuusto",
+    "title": "Coop laktoositon fetajuusto SAN",
+    "unit": "150 g",
+    "aliases": [
+      "feta",
+      "fetaa",
+      "fetajuustoa",
+      "kreikkalainen feta",
+      "coop feta"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "7340191174719",
+        "url": "https://www.s-kaupat.fi/tuote/coop-fetajuusto-laktoositon-150-g-san/7340191174719",
+        "cents": 268,
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "6408430037001",
+    "name": "aurajuusto",
+    "title": "Valio AURA sinihomejuusto",
+    "unit": "170 g",
+    "aliases": [
+      "aura",
+      "auraa",
+      "aurajuustoa",
+      "valio aura",
+      "sinihomejuusto",
+      "sinihomejuustoa",
+      "aura sinihomejuusto"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430037001",
+        "url": "https://www.s-kaupat.fi/tuote/valio-aurar-sinihomejuustopala-e170-g/6408430037001",
+        "cents": 299,
+        "date": "2026-12-31"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430037001",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/aura-sinihomejuusto-170g-6408430037001",
+        "cents": 299,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6408430341931",
+    "name": "juustoraaste",
+    "title": "Valio mozzarella juustoraaste",
+    "unit": "150 g",
+    "aliases": [
+      "juustoraastetta",
+      "mozzarellaraaste",
+      "mozzarellajuustoraaste",
+      "raastettu juusto",
+      "pizzajuustoraaste"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430341931",
+        "url": "https://www.s-kaupat.fi/tuote/valio-mozzarella-juustoraaste-e150-g/6408430341931",
+        "cents": 285,
+        "date": "2026-12-28"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430341931",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-mozzarella-juustoraaste-150g-6408430341931",
+        "cents": 299,
+        "date": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "id": "6438574198832",
+    "name": "basilika",
+    "title": "Herkku basilika ruukussa",
+    "unit": "1 kpl",
+    "aliases": [
+      "basilikaa",
+      "tuore basilika",
+      "tuoretta basilikaa",
+      "ruukkubasilika",
+      "basilikaruukku",
+      "basilika ruukussa",
+      "basilika 1 ruukku"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6438574198832",
+        "url": "https://www.s-kaupat.fi/tuote/herkku-basilika-ruukussa/6438574198832",
+        "cents": 209,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "6414893388024",
+    "name": "kirsikkatomaatti",
+    "title": "Kotimaista kirsikkatomaatti",
+    "unit": "250 g",
+    "aliases": [
+      "kirsikkatomaatit",
+      "kirsikkatomaattia",
+      "kirsikkatomaatteja",
+      "kirsikkatomaattirasia"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6414893388024",
+        "url": "https://www.s-kaupat.fi/tuote/kotimaista-kirsikkatomaatti-250g/6414893388024",
+        "cents": 309,
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "6413300025392",
+    "name": "rahka 500 g",
+    "title": "Ingman Pehmeä Mieto laktoositon maitorahka",
+    "unit": "500 g",
+    "aliases": [
+      "maitorahka 500 g",
+      "maitorahkaa 500 g",
+      "rahkaa 500 g",
+      "iso rahka",
+      "iso maitorahka",
+      "ingman rahka"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6413300025392",
+        "url": "https://www.s-kaupat.fi/tuote/ingman-pehmea-mieto-maitorahka-500-g-laktoositon/6413300025392",
+        "cents": 149,
+        "date": "2026-12-31"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6413300025392",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/ingman-pehmea-rahka-500g-laktoositon-6413300025392",
+        "cents": 149,
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "6408430062133",
+    "name": "mehukeitto",
+    "title": "Valio mansikkakeitto",
+    "unit": "1 kg",
+    "aliases": [
+      "mehukeittoa",
+      "mansikkakeitto",
+      "mansikkakeittoa",
+      "marjakeitto",
+      "marjakeittoa",
+      "valio mehukeitto"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6408430062133",
+        "url": "https://www.s-kaupat.fi/tuote/valio-mansikkakeitto-1-kg/6408430062133",
+        "cents": 295,
+        "date": "2026-12-29"
+      },
+      {
+        "shop": "k",
+        "store": "K-Citymarket Iso Omena",
+        "ean": "6408430062133",
+        "url": "https://www.k-ruoka.fi/kauppa/tuote/valio-mansikkakeitto-1kg-6408430062133",
+        "cents": 299,
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "0038900014261",
+    "name": "ananaspurkki",
+    "title": "Dole Tropical Gold ananaspaloja mehussa",
+    "unit": "227/139 g",
+    "aliases": [
+      "ananaspalat",
+      "ananaspaloja",
+      "ananaspaloja mehussa",
+      "ananas säilykkeenä",
+      "ananassäilyke",
+      "säilykeananas",
+      "purkkiananas",
+      "ananas purkissa",
+      "ananas 227 g",
+      "ananaspalat 227 g"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "0038900014261",
+        "url": "https://www.s-kaupat.fi/tuote/dole-tropical-gold-ananaspaloja-mehussa-227139g/0038900014261",
+        "cents": 154,
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "6438574418022",
+    "name": "kinkkusuikale",
+    "title": "Kotimaista kinkkusuikale",
+    "unit": "200 g",
+    "aliases": [
+      "kinkkusuikaleet",
+      "kinkkusuikaletta",
+      "kinkkusuikaleita",
+      "suikalekinkku"
+    ],
+    "offers": [
+      {
+        "shop": "s",
+        "store": "Prisma Kaari Kannelmäki",
+        "ean": "6438574418022",
+        "url": "https://www.s-kaupat.fi/tuote/kotimaista-kinkkusuikale-200-g/6438574418022",
+        "cents": 209,
+        "date": "2026-12-31"
+      }
+    ]
   }
 ]

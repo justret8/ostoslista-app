@@ -116,3 +116,58 @@ test("Leikkeleiden hinnat, hakusanat ja pakkauskoot vastaavat julkaistavaa hinna
     }
   }
 });
+
+test("Isot pakkaukset löytyvät omilla hinnoillaan ja entiset koot säilyvät", () => {
+  for (const [base, small, large, labels] of [
+    ["naudan jauheliha", "400 g", "700 g", ["naudan jauheliha 700g", "jauheliha 0,7 kg"]],
+    ["kanasuikaleet", "250 g", "700 g", ["iso kanapaketti", "kanasuikale 700g", "kana 700 g"]],
+    ["rahka", "250 g", "500 g", ["rahka 500g", "500 g maitorahka", "rahka 0,5 kg"]]
+  ]) {
+    const original = Hinnat.lookup(base);
+    const big = Hinnat.lookup(base + " " + large);
+    assert.equal(original.unit, small);
+    assert.equal(big.unit, large);
+    assert.notEqual(big.id, original.id);
+    for (const label of labels) {
+      assert.equal(Hinnat.search(label)[0], big, label);
+      assert.equal(Hinnat.estimate({name:label}).auto.p, big, label);
+    }
+  }
+});
+
+test("Puuttuvaa pakkauskokoa voi hakea ilman väärää hinta-arviota", () => {
+  for (const name of ["kanasuikale 600g", "kanasuikaleet 600 g", "kana 600 g"]) {
+    assert.equal(Hinnat.search(name)[0].name, "kanasuikaleet 700 g");
+    assert.equal(Hinnat.lookup(name), undefined);
+    assert.equal(Hinnat.estimate({name, cents:null}).cents, null);
+  }
+  assert.equal(Hinnat.lookup("kana").unit, "250 g");
+  assert.equal(Hinnat.lookup("kinkkusuikaleet").name, "kinkkusuikale");
+  assert.equal(Hinnat.lookup("feta").name, "fetajuusto");
+  assert.equal(Hinnat.lookup("Aura-juusto").name, "aurajuusto");
+});
+
+test("Ostoslistan tuotteet löytyvät molemmista hinnastoista ja oikeilta osastoilta", () => {
+  const catalog = JSON.parse(readFileSync(join(__dirname, "..", "hinnat.json"), "utf8"));
+  assert.deepEqual(Hinnat.products, catalog);
+  assert.equal(new Set(catalog.map(p => p.id)).size, catalog.length);
+  const names = ["naudan jauheliha 700g", "kanasuikaleet 700 g", "fetajuusto", "aurajuusto",
+    "juustoraaste", "basilika", "kirsikkatomaatti", "täysmaito", "rahka 500g", "mehukeitto",
+    "ananaspurkki", "kinkkusuikale"];
+  for (const name of names) {
+    const p = Hinnat.lookup(name);
+    assert.ok(Hinnat.quote(p)?.cents > 0, name);
+    for (const key of [p.id, p.name, p.title, ...p.aliases]) {
+      assert.equal(Hinnat.lookup(key), p, key);
+    }
+    for (const o of p.offers) {
+      assert.equal(o.ean, p.id);
+      assert.ok(o.url.endsWith(p.id));
+      assert.equal(Hinnat.quote(p, o.shop).cents, o.cents);
+    }
+  }
+  assert.deepEqual(namesOf(inShoppingOrder(rowsFor(names))), [
+    "basilika", "kirsikkatomaatti", "naudan jauheliha 700g", "kanasuikaleet 700 g", "kinkkusuikale",
+    "fetajuusto", "aurajuusto", "juustoraaste", "täysmaito", "rahka 500g", "mehukeitto", "ananaspurkki"
+  ]);
+});
